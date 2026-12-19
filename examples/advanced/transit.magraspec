@@ -2,21 +2,9 @@
   "magraspec": "0.1",
   "vertices": ["a", "b", "c", "d"],
   "edges": [
-    {
-      "id": "ride",
-      "from": "a",
-      "to": "b"
-    },
-    {
-      "id": "change",
-      "from": "c",
-      "to": "b"
-    },
-    {
-      "id": "drive",
-      "from": "c",
-      "to": "d"
-    }
+    {"id": "ride", "from": "a", "to": "b"},
+    {"id": "change", "from": "c", "to": "b"},
+    {"id": "drive", "from": "c", "to": "d"}
   ],
   "modules": {
     "magraspec:layers": {
@@ -27,46 +15,15 @@
           "id": "metro",
           "layers": ["rail", "bus"],
           "occurrences": [
-            {
-              "vertex": "a",
-              "layer": "rail",
-              "entity": "start"
-            },
-            {
-              "vertex": "b",
-              "layer": "rail",
-              "entity": "hub"
-            },
-            {
-              "vertex": "c",
-              "layer": "bus",
-              "entity": "hub"
-            },
-            {
-              "vertex": "d",
-              "layer": "bus",
-              "entity": "end"
-            }
+            {"vertex": "a", "layer": "rail", "entity": "start"},
+            {"vertex": "b", "layer": "rail", "entity": "hub"},
+            {"vertex": "c", "layer": "bus", "entity": "hub"},
+            {"vertex": "d", "layer": "bus", "entity": "end"}
           ],
           "links": [
-            {
-              "edge": "ride",
-              "type": "intra",
-              "fromLayer": "rail",
-              "toLayer": "rail"
-            },
-            {
-              "edge": "change",
-              "type": "transfer",
-              "fromLayer": "rail",
-              "toLayer": "bus"
-            },
-            {
-              "edge": "drive",
-              "type": "intra",
-              "fromLayer": "bus",
-              "toLayer": "bus"
-            }
+            {"edge": "ride", "type": "intra", "fromLayer": "rail", "toLayer": "rail"},
+            {"edge": "change", "type": "transfer", "fromLayer": "rail", "toLayer": "bus"},
+            {"edge": "drive", "type": "intra", "fromLayer": "bus", "toLayer": "bus"}
           ]
         }
       ]

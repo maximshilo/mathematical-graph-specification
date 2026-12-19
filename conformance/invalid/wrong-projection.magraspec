@@ -2,21 +2,9 @@
   "magraspec": "0.1",
   "vertices": ["a", "b", "c"],
   "edges": [
-    {
-      "id": "ab",
-      "from": "a",
-      "to": "b"
-    },
-    {
-      "id": "bc",
-      "from": "b",
-      "to": "c"
-    },
-    {
-      "id": "ca",
-      "from": "c",
-      "to": "a"
-    }
+    {"id": "ab", "from": "a", "to": "b"},
+    {"id": "bc", "from": "b", "to": "c"},
+    {"id": "ca", "from": "c", "to": "a"}
   ],
   "relations": ["other"],
   "modules": {

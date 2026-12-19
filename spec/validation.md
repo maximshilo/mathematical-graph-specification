@@ -4,7 +4,7 @@
 
 A validator takes input bytes, a capability set, resource limits and a mode. **Full** requests all supported checks. **Structural** stops before mathematical evaluation and reports the supported checks as skipped. Default mode is full. The following order determines a single primary failure for invalid inputs. Stop at the first failing stage. Unless stated otherwise output one result for that failure. Paths are [RFC 6901 JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) into the input, using the empty string for the root. Escape tilde as `~0` and slash as `~1`, in that order.
 
-In the table, a reference to a module record means the array element within its `data`. A reference to the envelope means the map value under `modules`. For invalid JSON the empty path denotes the entire byte input.
+For Advanced payloads, [chapter 11](modules/advanced.md) supplements stages 3, 6 and 7 with profile-specific checks. In the table, a reference to a module record means the array element within its `data`. A reference to the envelope means the map value under `modules`. For invalid JSON the empty path denotes the entire byte input.
 
 | Stage | Condition in priority order | Code and path |
 | --- | --- | --- |

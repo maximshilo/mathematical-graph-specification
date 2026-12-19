@@ -767,6 +767,46 @@
       "mode": "full",
       "shape": "pass",
       "rule": "11.7"
+    },
+    {
+      "id": "composed",
+      "input": "../examples/advanced/composed.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
+    },
+    {
+      "id": "composed-core",
+      "input": "../examples/advanced/composed.magraspec",
+      "profile": "Core",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
+    },
+    {
+      "id": "minimal-advanced",
+      "input": "../examples/basic/triangle.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
+    },
+    {
+      "id": "future-hypergraph",
+      "input": "../examples/advanced/future-hypergraph.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
+    },
+    {
+      "id": "opaque-to-standard",
+      "input": "invalid/bad-role.magraspec",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
     }
   ],
   "equivalentGraphs": [

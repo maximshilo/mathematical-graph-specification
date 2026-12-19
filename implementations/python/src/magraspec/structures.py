@@ -42,7 +42,8 @@ def _tree(g: Graph, row: dict) -> bool:
         adj[e.target].append(e.source)
     todo = [names[0]]
     while todo:
-        todo.extend(adj.pop(todo.pop(), []))
+        v = todo.pop()
+        todo.extend(adj.pop(v, []))
     return not adj
 
 

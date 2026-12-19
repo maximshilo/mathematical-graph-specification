@@ -2,7 +2,8 @@
 
 ## 0.1.0rc2 · Unreleased
 
-- Add opt-in Advanced validation for specification draft 2.
+- Add opt-in Advanced validation, scoped witness checks, temporal snapshots and bounded generators for specification draft 2. Retain Standard as the default.
+- Add experimental text and binary record APIs with comparative benchmarks.
 
 ## 0.1.0rc1
 

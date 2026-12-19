@@ -2,33 +2,9 @@
   "magraspec": "0.1",
   "vertices": ["s", "a", "t"],
   "edges": [
-    {
-      "id": "in",
-      "from": "s",
-      "to": "a",
-      "attrs": {
-        "capacity": -1,
-        "cost": 1
-      }
-    },
-    {
-      "id": "out",
-      "from": "a",
-      "to": "t",
-      "attrs": {
-        "capacity": 3,
-        "cost": 2
-      }
-    },
-    {
-      "id": "direct",
-      "from": "s",
-      "to": "t",
-      "attrs": {
-        "capacity": 1,
-        "cost": 5
-      }
-    }
+    {"id": "in", "from": "s", "to": "a", "attrs": {"capacity": -1, "cost": 1}},
+    {"id": "out", "from": "a", "to": "t", "attrs": {"capacity": 3, "cost": 2}},
+    {"id": "direct", "from": "s", "to": "t", "attrs": {"capacity": 1, "cost": 5}}
   ],
   "directed": true,
   "modules": {
@@ -42,10 +18,7 @@
           "sink": "t",
           "value": 2,
           "test": "balance",
-          "flow": {
-            "in": 2,
-            "out": 2
-          }
+          "flow": {"in": 2, "out": 2}
         },
         {
           "kind": "require",
@@ -53,10 +26,7 @@
           "sink": "t",
           "value": 2,
           "test": "feasible",
-          "flow": {
-            "in": 2,
-            "out": 2
-          }
+          "flow": {"in": 2, "out": 2}
         },
         {
           "kind": "claim",
@@ -64,31 +34,17 @@
           "sink": "t",
           "value": 2,
           "test": "maximum",
-          "flow": {
-            "in": 2,
-            "out": 2
-          },
+          "flow": {"in": 2, "out": 2},
           "side": ["s"]
         },
-        {
-          "kind": "claim",
-          "source": "s",
-          "sink": "t",
-          "value": 4,
-          "test": "cut",
-          "side": ["s"]
-        },
+        {"kind": "claim", "source": "s", "sink": "t", "value": 4, "test": "cut", "side": ["s"]},
         {
           "kind": "claim",
           "source": "s",
           "sink": "t",
           "value": 4,
           "test": "maximum",
-          "flow": {
-            "in": 3,
-            "out": 3,
-            "direct": 1
-          },
+          "flow": {"in": 3, "out": 3, "direct": 1},
           "side": ["s"]
         },
         {
@@ -97,15 +53,8 @@
           "sink": "t",
           "value": 2,
           "test": "minimum-cost",
-          "flow": {
-            "in": 2,
-            "out": 2
-          },
-          "prices": {
-            "s": 0,
-            "a": 1,
-            "t": 3
-          },
+          "flow": {"in": 2, "out": 2},
+          "prices": {"s": 0, "a": 1, "t": 3},
           "total": 6
         },
         {
@@ -114,16 +63,8 @@
           "sink": "t",
           "value": 2,
           "test": "minimum-cost",
-          "flow": {
-            "direct": 1,
-            "in": 1,
-            "out": 1
-          },
-          "prices": {
-            "s": 0,
-            "a": 1,
-            "t": 3
-          },
+          "flow": {"direct": 1, "in": 1, "out": 1},
+          "prices": {"s": 0, "a": 1, "t": 3},
           "total": 8
         }
       ]

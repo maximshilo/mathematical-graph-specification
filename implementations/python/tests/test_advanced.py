@@ -152,3 +152,149 @@ def test_expansion_limits():
     for pair in doc["edges"]:
         pair[:] = ["zero" if v == "0" else v for v in pair]
     assert check(doc).requirements == "violated"
+
+
+def test_composition_and_opaque_guard():
+    from magraspec.networks import layer_edges, snapshot
+
+    with pytest.warns(m.PartialValidationWarning):
+        doc = m.load(EX / "composed.magraspec", profile="Advanced")
+        raw = m.dumps(doc, profile="Advanced")
+    assert json.loads(raw)["modules"]["example.org:note"]["data"]["refs"] == [
+        "packet",
+        "line",
+        "packet",
+    ]
+    t = doc.modules["magraspec:temporal"]["data"][0]
+    view = doc.modules["magraspec:layers"]["data"][0]
+    only = layer_edges(view, "physical")
+    assert snapshot(doc.graph, t, 5, only=only).edge_count == 0
+    assert [e.id for e in snapshot(doc.graph, t, 8, only=only).edges] == ["line"]
+    doc.graph.remove_edge("packet")
+    with pytest.raises(ValueError, match="opaque"):
+        m.dumps(doc, profile="Advanced")
+
+
+def test_advanced_builder():
+    doc = m.Document(m.Graph(["a"]))
+    key = "magraspec:structures"
+    advanced.add_record(doc, key, dict(type="diameter", kind="claim", value=0))
+    assert m.validate(doc, profile="Advanced").results[0].status == "verified"
+    with pytest.raises(ValueError):
+        advanced.add_record(doc, key, {}, required=False)
+    with pytest.raises(ValueError):
+        advanced.add_record(doc, "example.org:note", {})
+
+
+def test_advanced_cli(monkeypatch, capsys):
+    import sys
+
+    from magraspec.cli import main
+
+    for cmd in ("normalize", "inspect", "validate"):
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["magraspec", cmd, str(EX / "multicast.magraspec"), "--profile", "Advanced"],
+        )
+        assert main() == 0
+        output = capsys.readouterr().out
+        assert ("Document: valid" if cmd == "validate" else "hypergraph") in output
+
+
+def test_manifest_and_advanced_registration_agree():
+    from magraspec.codec import resource
+
+    assert {mod.name: mod.version for mod in advanced.modules()} == resource("manifest.json")[
+        "advancedModules"
+    ]
+
+
+@pytest.mark.parametrize("bad", [True, 1.5, None, "1"])
+def test_capacity_domain(bad):
+    doc = sample("flow")
+    doc["edges"][0]["attrs"]["capacity"] = bad
+    assert check(doc).results[0].code == "domain"
+
+
+def test_negative_cost_self_loop():
+    doc = sample("flow")
+    doc["edges"].append(
+        dict(id="loop", **{"from": "s", "to": "s"}, attrs=dict(capacity=1, cost=-2))
+    )
+    row = doc["modules"]["magraspec:optimization"]["data"][5]
+    assert check(doc).results[5].status == "refuted"
+    row["flow"]["loop"] = 1
+    row["total"] -= 2
+    assert check(doc).results[5].status == "verified"
+
+
+def test_flow_oracle():
+    import networkx as nx
+
+    doc = sample("flow")
+    g = nx.DiGraph()
+    for e in doc["edges"]:
+        g.add_edge(e["from"], e["to"], **e["attrs"])
+    rows = doc["modules"]["magraspec:optimization"]["data"]
+    assert nx.maximum_flow_value(g, "s", "t") == rows[4]["value"]
+    g.nodes["s"]["demand"] = -2
+    g.nodes["t"]["demand"] = 2
+    assert nx.min_cost_flow_cost(g, weight="cost") == rows[5]["total"]
+
+
+def test_rotations_against_independent_planar_graphs():
+    import networkx as nx
+
+    from magraspec.topology import surface
+
+    for graph in [nx.cubical_graph(), nx.octahedral_graph(), nx.wheel_graph(12), nx.path_graph(20)]:
+        ok, embedding = nx.check_planarity(graph)
+        assert ok
+        g = m.Graph(map(str, graph.nodes))
+
+        def dart(u, v):
+            a, b = sorted((str(u), str(v)))
+            return (a + "-" + b, int(str(u) != a))
+
+        for u, v in graph.edges:
+            g.add_edge(str(v), str(u), id=dart(u, v)[0])
+        rotation = {
+            str(v): [dart(v, w) for w in embedding.neighbors_cw_order(v)] for v in graph.nodes
+        }
+        genus, faces = surface(g, rotation)
+        assert genus == 0 and len(faces) == 2 - g.vertex_count + g.edge_count
+        doc = m.Document(g)
+        advanced.add_record(
+            doc,
+            "magraspec:structures",
+            dict(type="diameter", kind="claim", value=nx.diameter(graph)),
+        )
+        assert m.validate(doc, profile="Advanced").results[0].status == "verified"
+
+
+def test_structural_error_precedence_and_future_versions():
+    doc = sample("multicast")
+    doc["vertices"].append("S")
+    doc["modules"]["magraspec:hypergraph"]["data"][0]["incidences"][0]["role"] = "send"
+    assert check(doc).results[0].code == "schema"
+    assert m.validate(json.dumps(doc)).results[0].code == "duplicate-id"
+    doc["vertices"].pop()
+    doc["modules"]["magraspec:hypergraph"]["version"] = "0.2"
+    assert check(doc).document == "unsupported"
+
+
+def test_advanced_scope_and_normalization():
+    doc = sample("certificates")
+    doc["relations"] = ["full"]
+    for e in doc["edges"]:
+        e["relations"] = ["full"]
+        e["from"], e["to"] = e["to"], e["from"]
+    for row in doc["modules"]["magraspec:structures"]["data"]:
+        row["relation"] = "full"
+    doc["edges"].append({"from": "c", "to": "c", "directed": True})
+    report = check(doc)
+    assert len(report.results) == 10 and all(r.status == "verified" for r in report.results)
+    assert (
+        m.validate(m.normalize(json.dumps(doc), profile="Advanced"), profile="Advanced") == report
+    )

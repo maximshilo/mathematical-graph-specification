@@ -1,6 +1,6 @@
 # MaGraSpec Python
 
-The development version **0.1.0rc2** implements the [Mathematical Graph Specification](https://github.com/maximshilo/mathematical-graph-specification) **0.1.0-draft.2**, wire version **0.1**. It reads, writes and validates MaGraSpec-JSON using bundled schemas. It supports the Core and Standard profiles, including constraints, coordinates and topological orders. The draft and Python API may change.
+The development version **0.1.0rc2** implements the [Mathematical Graph Specification](https://github.com/maximshilo/mathematical-graph-specification) **0.1.0-draft.2**, wire version **0.1**. It reads, writes and validates MaGraSpec-JSON using bundled schemas. It supports Core, Standard (default) and the opt-in Advanced profile. The draft and Python API may change.
 
 ## Install the published draft 1 release candidate
 
@@ -13,7 +13,7 @@ python -m pip install magraspec==0.1.0rc1
 magraspec --version
 ```
 
-For both optional adapters, install `"magraspec[all]==0.1.0rc1"`. The Python examples below run without a repository checkout.
+For both optional adapters, install `"magraspec[all]==0.1.0rc1"`. Run the draft 2 SDK examples with the development package installed.
 
 ## Install from a checkout
 
@@ -25,7 +25,7 @@ magraspec --version
 magraspec validate examples/advanced/build.magraspec --report json
 ```
 
-Use the plain directory path for the base install, or select `[networkx]` or `[graphml]` individually. The validator needs no network access. For a downloaded candidate, install the local wheel with `python -m pip install ./magraspec-0.1.0rc1-py3-none-any.whl`. The command is also available as `python -m magraspec`.
+Use the plain directory path for the base install, or select `[networkx]` or `[graphml]` individually. The validator needs no network access. For a downloaded candidate, install the local wheel with `python -m pip install ./magraspec-0.1.0rc2-py3-none-any.whl`. The command is also available as `python -m magraspec`.
 
 ## Build, check and exchange a graph
 
@@ -56,9 +56,45 @@ assert report.results[-1].status == "refuted"
 
 Inspect individual results before using a proposed solution. A bad witness can coexist with a true requirement.
 
+## Advanced profile in draft 2
+
+Select `profile="Advanced"` on read, write and validation or `--profile Advanced` on the CLI. A required Advanced module stops a Standard reader. Vertex and edge counts in inspect, check and the graph API always describe the binary core.
+
+```python
+import magraspec as m
+from magraspec.advanced import add_record, hyperdegree
+from magraspec.families import expand
+
+message = m.Document(m.Graph(["sender", "receiver"]))
+add_record(
+    message,
+    "magraspec:hypergraph",
+    {
+        "id": "broadcast",
+        "incidences": [
+            {"vertex": "sender", "role": "tail"},
+            {"vertex": "receiver", "role": "head", "attrs": {"port": 3}},
+        ],
+    },
+)
+text = m.dumps(message, profile="Advanced")
+assert m.validate(text, profile="Advanced").document == "valid"
+assert hyperdegree(message.modules["magraspec:hypergraph"]["data"], "receiver") == 1
+pet = expand({"family": "petersen", "n": 5, "k": 2}, max_items=25)
+assert m.algorithms.is_regular(pet, 3)
+```
+
+Use `add_record(document, identifier, row, required=True)` for all eight Advanced modules. It checks envelope compatibility. Validate before using payload helpers, which expect records from the same graph and scope. See [chapter 11](https://github.com/maximshilo/mathematical-graph-specification/blob/main/spec/modules/advanced.md) for shapes and witness meanings.
+
+- `magraspec.topology.surface(graph, rotation)` returns total genus and nonempty facial walks. Project the graph first for a scoped witness.
+- `magraspec.networks.layer_edges(view, layer)` returns named edges touching a layer. Pass the set as `only` to `magraspec.networks.snapshot(graph, timeline, tick, only=...)` to intersect views. The returned graph retains isolates and omits all document modules.
+- `magraspec.families.size(row)` computes counts without expansion. Expansion raises `LimitExceeded` if the sum exceeds your budget. Witness evaluation uses work estimates, including higher charges for diameter, partial orders and expansion. Timeouts are cooperative.
+- `magraspec.experimental.write_records(document, "text")` yields byte chunks. Use `read_document(bytes_or_stream, "text")` to validate a complete document, or `iter_records(stream, "text")` for provisional fields. These APIs also accept `"binary"` and are experimental.
+
 ## CLI
 
 ```sh
+magraspec validate examples/advanced/cube.magraspec --profile Advanced --report json
 magraspec inspect examples/networks/mixed.magraspec
 magraspec check examples/basic/triangle.magraspec --property regular --degree 2
 magraspec check examples/networks/mixed.magraspec --property acyclic --relation default

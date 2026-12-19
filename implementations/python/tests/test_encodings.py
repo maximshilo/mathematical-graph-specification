@@ -9,6 +9,7 @@ from magraspec.experimental import iter_records, read_document, write_records
 ROOT = Path(__file__).resolve().parents[3]
 
 
+@pytest.mark.filterwarnings("ignore:Partial validation:magraspec.PartialValidationWarning")
 @pytest.mark.parametrize("format", ["text", "binary"])
 def test_examples(format):
     for p in (ROOT / "examples").rglob("*.magraspec"):

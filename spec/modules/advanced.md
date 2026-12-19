@@ -2,6 +2,19 @@
 
 This opt-in profile includes Standard and the exact 0.1 modules below. The [base schema](../../schemas/magraspec-0.1.schema.json) applies first. Advanced readers MUST also apply the [supplement](../../schemas/advanced-0.1.schema.json) at stage 3. The conjunction defines the closed record shapes, required fields, numeric domains and alternatives. A failure is `schema` at root. The supplement alone cannot validate a document. Unrecognized versions stay opaque. Modules are independent, with no implicit dependencies.
 
+All eight payloads are arrays. Each module identifier below has the prefix `magraspec:` and version `0.1`. Each envelope independently selects its required flag. A producer SHOULD set required when the binary view alone would mislead a consumer.
+
+| Module | Records |
+| --- | --- |
+| hypergraph | Hyperedges with attributed incidences |
+| curves | Proposed edge shapes |
+| embedding | Rotation systems and genus witnesses |
+| structures | Named tests of structures and invariants |
+| layers | Entity occurrences and links |
+| temporal | Timelines with edge schedules |
+| optimization | Integral flow and cut checks |
+| families | Bounded implicit graphs and equality tests |
+
 Use the [validation pipeline](../validation.md) and its ordering. At stage 6 visit payload records in order. For a top-level record field `relation`, check it first and report `relation` at that field if unknown. Absence selects the whole binary graph. The projection includes all vertices. Every subsequent reference or applicability failure specified here is `domain` at the record, including unknown vertices, missing edge names and references outside scope. Edge references always use explicit IDs. No positional references to core arrays are permitted.
 
 In stage 7 each record with a `kind` emits one result at that record with that code (`claim` or `require`). It asks whether **this submitted structure** meets the stated test. A failed submission says nothing about other possible solutions. Only requirements affect satisfaction. Structural mode skips those checks. Records without a kind are data only. Usual work limits and unknown results apply. Payload arrays retain their order on interchange even when a predicate ignores order.
@@ -80,3 +93,9 @@ A `magraspec:families` record denotes a separate finite graph. It never populate
 | petersen | 0 < 2k < n. For 0 ≤ i < n join i to (i+1) mod n, i to n+i and n+i to n+((i+k) mod n). | 2n, 3n |
 
 Parameter and label conditions MUST hold. Without kind the record is an implicit instance. With kind verify exact named graph equality against the whole core, ignoring metadata and modules. Expansion MUST require an explicit finite item budget from the caller. Compute both counts without overflow before allocation. Refuse expansion above the sum budget and report unknown for an incomplete comparison. Never execute arbitrary generators. Compare the [implicit instances](../../examples/advanced/implicit.magraspec) and [explicit Petersen example](../../examples/advanced/petersen.magraspec).
+
+## 11.8 Composition and compatibility
+
+A consumer MAY combine a temporal snapshot and one layer of a validated view by selecting active named edges touching that layer, including interlayer links and transfers. Use set intersection on edge identity. Keep all vertices and relations including isolates. Exclude edges without a binding. The derived graph is independent of the source document. Statements continue to bind to the original graph unless explicitly submitted for the derived graph. Discarding modules in an application view is a projection, never a lossless document rewrite.
+
+In [the composition example](../../examples/advanced/composed.magraspec), the core path is verified even when packet is inactive. The physical selection at tick 5 is empty and at tick 8 has just line. The optional note is unrecognized, so requirements stay unknown. Readers MUST preserve its arrays in order. An implementation lacking Advanced applies its own exact profile. In particular, a malformed 0.1 hypergraph payload is opaque to Standard and a 0.2 hypergraph payload is opaque even to Advanced.

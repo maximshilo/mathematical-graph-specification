@@ -1,40 +1,18 @@
 {
   "magraspec": "0.1",
   "vertices": ["a", "b", "c"],
-  "edges": [
-    {
-      "id": "ab",
-      "from": "a",
-      "to": "b"
-    },
-    {
-      "id": "bc",
-      "from": "b",
-      "to": "c"
-    }
-  ],
+  "edges": [{"id": "ab", "from": "a", "to": "b"}, {"id": "bc", "from": "b", "to": "c"}],
   "directed": true,
   "modules": {
     "magraspec:structures": {
       "version": "0.1",
       "required": true,
       "data": [
+        {"kind": "claim", "type": "partial-order", "pairs": [["a", "b"], ["b", "c"]]},
         {
           "kind": "claim",
           "type": "partial-order",
-          "pairs": [
-            ["a", "b"],
-            ["b", "c"]
-          ]
-        },
-        {
-          "kind": "claim",
-          "type": "partial-order",
-          "pairs": [
-            ["a", "b"],
-            ["b", "c"],
-            ["a", "c"]
-          ]
+          "pairs": [["a", "b"], ["b", "c"], ["a", "c"]]
         }
       ]
     }

@@ -1,7 +1,7 @@
 """Layer occurrences and temporal views on a shared binary graph."""
 
 from .advanced import domain, edges, vertices
-from .model import Graph
+from .model import MAX_NUMBER, Graph
 from .modules import Check
 
 
@@ -66,9 +66,9 @@ def temporal(g: Graph, data: list, path: str) -> list[Check]:
     return []
 
 
-def snapshot(g: Graph, timeline: dict, tick: int) -> Graph:
-    """Project at one integer tick of a validated timeline. Keep isolates and static edges."""
-    if type(tick) is not int or abs(tick) > 9007199254740991:
+def snapshot(g: Graph, timeline: dict, tick: int, *, only: set[str] | None = None) -> Graph:
+    """Project at one integer tick of a validated timeline. Optionally intersect with named edges."""
+    if type(tick) is not int or abs(tick) > MAX_NUMBER:
         raise ValueError("invalid tick")
     inactive = {
         s["edge"]
@@ -82,7 +82,7 @@ def snapshot(g: Graph, timeline: dict, tick: int) -> Graph:
     for name, attrs in g.relations.items():
         out.add_relation(name, attrs=attrs)
     for edge in g.edges:
-        if edge.id not in inactive:
+        if edge.id not in inactive and (only is None or edge.id in only):
             out.add_edge(
                 edge.source,
                 edge.target,

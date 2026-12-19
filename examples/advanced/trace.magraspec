@@ -2,17 +2,8 @@
   "magraspec": "0.1",
   "vertices": ["a", "b"],
   "edges": [
-    {
-      "id": "line",
-      "from": "a",
-      "to": "b"
-    },
-    {
-      "id": "packet",
-      "from": "b",
-      "to": "a",
-      "directed": true
-    }
+    {"id": "line", "from": "a", "to": "b"},
+    {"id": "packet", "from": "b", "to": "a", "directed": true}
   ],
   "modules": {
     "magraspec:layers": {
@@ -23,40 +14,14 @@
           "id": "stack",
           "layers": ["physical", "logical"],
           "occurrences": [
-            {
-              "layer": "physical",
-              "vertex": "a",
-              "entity": "a"
-            },
-            {
-              "layer": "physical",
-              "vertex": "b",
-              "entity": "b"
-            },
-            {
-              "layer": "logical",
-              "vertex": "a",
-              "entity": "a"
-            },
-            {
-              "layer": "logical",
-              "vertex": "b",
-              "entity": "b"
-            }
+            {"layer": "physical", "vertex": "a", "entity": "a"},
+            {"layer": "physical", "vertex": "b", "entity": "b"},
+            {"layer": "logical", "vertex": "a", "entity": "a"},
+            {"layer": "logical", "vertex": "b", "entity": "b"}
           ],
           "links": [
-            {
-              "edge": "line",
-              "type": "intra",
-              "fromLayer": "physical",
-              "toLayer": "physical"
-            },
-            {
-              "edge": "line",
-              "type": "intra",
-              "fromLayer": "logical",
-              "toLayer": "logical"
-            }
+            {"edge": "line", "type": "intra", "fromLayer": "physical", "toLayer": "physical"},
+            {"edge": "line", "type": "intra", "fromLayer": "logical", "toLayer": "logical"}
           ]
         }
       ]
@@ -70,40 +35,11 @@
           "origin": "boot",
           "unit": "ms",
           "schedules": [
-            {
-              "edge": "line",
-              "intervals": [
-                [
-                  0,
-                  5
-                ],
-                [
-                  8,
-                  10
-                ]
-              ],
-              "events": []
-            },
+            {"edge": "line", "intervals": [[0, 5], [8, 10]], "events": []},
             {
               "edge": "packet",
               "intervals": [],
-              "events": [
-                {
-                  "at": 5,
-                  "attrs": {
-                    "seq": 1
-                  }
-                },
-                {
-                  "at": 5,
-                  "attrs": {
-                    "seq": 2
-                  }
-                },
-                {
-                  "at": 8
-                }
-              ]
+              "events": [{"at": 5, "attrs": {"seq": 1}}, {"at": 5, "attrs": {"seq": 2}}, {"at": 8}]
             }
           ]
         }

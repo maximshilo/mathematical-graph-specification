@@ -7,6 +7,7 @@
       "type": "object",
       "properties": {
         "magraspec:hypergraph": {
+          "type": "object",
           "if": {
             "properties": {
               "version": { "const": "0.1" }
@@ -19,6 +20,7 @@
           }
         },
         "magraspec:curves": {
+          "type": "object",
           "if": {
             "properties": {
               "version": { "const": "0.1" }
@@ -31,6 +33,7 @@
           }
         },
         "magraspec:embedding": {
+          "type": "object",
           "if": {
             "properties": {
               "version": { "const": "0.1" }
@@ -43,6 +46,7 @@
           }
         },
         "magraspec:structures": {
+          "type": "object",
           "if": {
             "properties": {
               "version": { "const": "0.1" }
@@ -55,6 +59,7 @@
           }
         },
         "magraspec:layers": {
+          "type": "object",
           "if": {
             "properties": {
               "version": { "const": "0.1" }
@@ -67,6 +72,7 @@
           }
         },
         "magraspec:temporal": {
+          "type": "object",
           "if": {
             "properties": {
               "version": { "const": "0.1" }
@@ -79,6 +85,7 @@
           }
         },
         "magraspec:optimization": {
+          "type": "object",
           "if": {
             "properties": {
               "version": { "const": "0.1" }
@@ -91,6 +98,7 @@
           }
         },
         "magraspec:families": {
+          "type": "object",
           "if": {
             "properties": {
               "version": { "const": "0.1" }
@@ -121,7 +129,14 @@
     "attrs": {
       "type": "object",
       "propertyNames": { "$ref": "#/$defs/id" },
-      "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string" },
+          { "type": "number" },
+          { "type": "boolean" },
+          { "type": "null" }
+        ]
+      }
     },
     "incidence": {
       "type": "object",

@@ -1184,5 +1184,74 @@
         "status": "error"
       }
     ]
+  },
+  "composed": {
+    "document": "valid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/example.org:note",
+        "code": "optional-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "composed-core": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/example.org:note",
+        "code": "optional-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/magraspec:layers",
+        "code": "required-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/magraspec:structures",
+        "code": "required-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/magraspec:temporal",
+        "code": "required-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "minimal-advanced": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "future-hypergraph": {
+    "document": "valid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph",
+        "code": "optional-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "opaque-to-standard": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph",
+        "code": "required-module",
+        "status": "unsupported"
+      }
+    ]
   }
 }

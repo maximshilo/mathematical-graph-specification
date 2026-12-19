@@ -35,6 +35,10 @@ Now require each vertex to have degree two. Merge the following object into the 
 
 The triangle meets the requirement. Delete the last edge and the document still describes a graph, but two vertices have degree one. A validator can report precisely which requirement failed. See the [complete square example](examples/mathematical/square.magraspec) and [expected reports](conformance/README.md).
 
+## Review draft 2
+
+The [review guide](docs/advanced-review.md) walks through the opt-in [Advanced profile](spec/modules/advanced.md), from multicast and temporal networks to embeddings, flow certificates and bounded generators. Use the branch checkout for these features. The published Python candidate below targets draft 1.
+
 ## Explore the draft
 
 - [Mixed network](examples/networks/mixed.magraspec) illustrates parallel links, multiple relations and an edge shared by two relations.

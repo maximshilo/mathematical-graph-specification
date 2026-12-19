@@ -9,8 +9,10 @@ from .model import Graph
 from .modules import Check
 
 
-def _integer(x: object) -> bool:
-    return type(x) is int or isinstance(x, Decimal) and x == x.to_integral_value()
+def _integer(x: object) -> int | None:
+    if type(x) is int or isinstance(x, Decimal) and x == x.to_integral_value():
+        return int(x)
+    return None
 
 
 def _verify(g: Graph, row: dict) -> bool:
@@ -28,7 +30,8 @@ def _verify(g: Graph, row: dict) -> bool:
     valid = True
     for e in g.edges:
         u, v = e.source, e.target
-        limit = int(e.attrs["capacity"])  # type: ignore[arg-type]
+        limit = _integer(e.attrs["capacity"])
+        assert limit is not None
         if u in cut and v not in cut:
             capacity += limit
         if objective == "cut":
@@ -38,7 +41,8 @@ def _verify(g: Graph, row: dict) -> bool:
         net[u] += flow
         net[v] -= flow
         if "prices" in row:
-            cost = int(e.attrs["cost"])  # type: ignore[arg-type]
+            cost = _integer(e.attrs["cost"])
+            assert cost is not None
             total += cost * flow
             reduced = cost + prices[u] - prices[v]
             if flow < limit and reduced < 0 or flow > 0 and reduced > 0:
@@ -74,10 +78,10 @@ def optimization(g: Graph, data: list, path: str) -> Iterable[Check]:
         if (r, costs) not in seen:
             for e in project(g, row).edges:
                 domain(e.directed and e.id is not None, p)
-                cap = e.attrs.get("capacity")
-                domain(_integer(cap) and int(cap) >= 0, p)  # type: ignore[arg-type]
+                cap = _integer(e.attrs.get("capacity"))
+                domain(cap is not None and cap >= 0, p)
                 if costs:
-                    domain(_integer(e.attrs.get("cost")), p)
+                    domain(_integer(e.attrs.get("cost")) is not None, p)
             seen.add((r, costs))
         yield Check(
             p,

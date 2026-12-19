@@ -22,14 +22,7 @@
     "magraspec:families": {
       "version": "0.1",
       "required": true,
-      "data": [
-        {
-          "family": "petersen",
-          "n": 5,
-          "k": 2,
-          "kind": "require"
-        }
-      ]
+      "data": [{"family": "petersen", "n": 5, "k": 2, "kind": "require"}]
     }
   }
 }

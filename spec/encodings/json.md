@@ -54,6 +54,6 @@ The following two documents have equal labeled graphs.
 
 The retired prefix `mgs:` is forbidden on keys of the top-level `modules` map, even for optional entries. See [versioning](../versioning.md).
 
-Each map value is an object with exactly three required fields. The string `version` follows [chapter 6](../versioning.md), `required` is Boolean and `data` is a Value. Keys use the grammar in [chapter 5](../extensions.md). For each exact standard module identifier and version, the corresponding payload shape applies even to Core readers. Only a processor supporting its semantics proceeds to module reference and applicability checks. Other payloads are opaque unless explicitly supported.
+Each map value is an object with exactly three required fields. The string `version` follows [chapter 6](../versioning.md), `required` is Boolean and `data` is a Value. Keys use the grammar in [chapter 5](../extensions.md). For each of the three Standard module identifiers at version 0.1, the corresponding payload shape applies even to Core readers. Only a processor supporting its semantics proceeds to module reference and applicability checks. The Advanced supplement applies only when that profile is selected. Other payloads are opaque unless explicitly supported.
 
 A round trip MUST preserve [document equivalence](../core.md) if described as lossless. Normalization may expand shorthand but cannot deduplicate edges, drop isolates, reorder payload lists or round decimals.

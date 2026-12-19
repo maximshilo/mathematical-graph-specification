@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from typing import Any
 
 from .codec import Invalid
-from .model import Graph
+from .model import Document, Graph
 from .modules import Check, Module
 
 
@@ -54,6 +54,16 @@ def _hypergraph(g: Graph, data: list, path: str) -> list[Check]:
             roles.add(incidence.get("role", "end"))
         domain(roles in (set(), {"end"}, {"tail", "head"}), p)
     return []
+
+
+def add_record(doc: Document, name: str, row: dict, *, required: bool = True) -> None:
+    """Append to a new or compatible Advanced envelope. Validate before interchange."""
+    if name not in {m.name for m in modules()}:
+        raise ValueError("unknown Advanced module")
+    envelope = doc.modules.setdefault(name, dict(version="0.1", required=required, data=[]))
+    if envelope["version"] != "0.1" or envelope["required"] is not required:
+        raise ValueError("conflicting version or required flag")
+    envelope["data"].append(row)
 
 
 def hyperdegree(

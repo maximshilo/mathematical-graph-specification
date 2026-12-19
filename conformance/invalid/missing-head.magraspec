@@ -6,17 +6,7 @@
     "magraspec:hypergraph": {
       "version": "0.1",
       "required": true,
-      "data": [
-        {
-          "id": "a",
-          "incidences": [
-            {
-              "vertex": "S",
-              "role": "tail"
-            }
-          ]
-        }
-      ]
+      "data": [{"id": "a", "incidences": [{"vertex": "S", "role": "tail"}]}]
     }
   }
 }

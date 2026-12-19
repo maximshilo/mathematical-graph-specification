@@ -5,7 +5,7 @@ from decimal import Decimal
 from functools import partial
 
 from .advanced import domain
-from .codec import LimitExceeded
+from .codec import Invalid, LimitExceeded
 from .model import MAX_NUMBER, Graph
 from .modules import Check
 
@@ -66,8 +66,7 @@ def families(g: Graph, data: list, path: str) -> Iterable[Check]:
         try:
             count, links = size(row)
         except ValueError:
-            domain(False, p)
-            continue
+            raise Invalid("domain", p) from None
         if "labels" in row:
             domain(len(row["labels"]) == len(set(row["labels"])) == count, p)
         if "kind" in row:

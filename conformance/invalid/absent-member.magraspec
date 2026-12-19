@@ -3,19 +3,6 @@
   "vertices": ["S", "R"],
   "edges": [],
   "modules": {
-    "magraspec:hypergraph": {
-      "version": "0.1",
-      "required": true,
-      "data": [
-        {
-          "id": "a",
-          "incidences": [
-            {
-              "vertex": "A"
-            }
-          ]
-        }
-      ]
-    }
+    "magraspec:hypergraph": {"version": "0.1", "required": true, "data": [{"id": "a", "incidences": [{"vertex": "A"}]}]}
   }
 }
