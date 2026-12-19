@@ -21,7 +21,9 @@ def check():
     schema = read(ROOT / meta["schema"])
     report = read(ROOT / meta["reportSchema"])
     overlay = read(ROOT / meta["advancedSchema"])
-    assert set(overlay["properties"]["modules"]["properties"]) == set(meta["advancedModules"])
+    assert set(overlay["properties"]["modules"]["properties"]) == set(
+        meta["advancedModules"]
+    )
     extra = Draft202012Validator(overlay)
     for s in (schema, report, overlay):
         Draft202012Validator.check_schema(s)
@@ -40,7 +42,9 @@ def check():
         Draft202012Validator(report).validate(reports[c["id"]])
         if c["shape"] != "skip":
             data = read(p)
-            ok = validator.is_valid(data) and (c["profile"] != "Advanced" or extra.is_valid(data))
+            ok = validator.is_valid(data) and (
+                c["profile"] != "Advanced" or extra.is_valid(data)
+            )
             assert c["shape"] == ("pass" if ok else "fail"), c
     assert inputs == {
         p for d in (corpus, ROOT / "examples") for p in d.rglob("*.magraspec")

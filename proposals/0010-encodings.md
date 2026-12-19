@@ -56,4 +56,4 @@ Windows, CPython 3.12.0. Bytes are compact writer output and gzip level 9. Docum
 | | Text | 861 | 356 | 102.20 | 269 | 9 |
 | | Binary | 873 | 370 | 102.15 | 273 | 12 |
 
-For manual entry the seven-line triangle takes 37 ASCII characters including line breaks versus 84 for compact JSON. Counting characters measures typing volume only. Both prototypes still require JSON for module payloads, and binary requires tools. The record readers pay for reconstruction before invoking the JSON reader. Binary on the cycle even exceeds JSON after compression. Defer standardization pending larger workloads, independent implementations and direct incremental validation.
+For manual entry the eight-line triangle takes 37 ASCII characters including line breaks versus 84 for compact JSON. Counting characters measures typing volume only. Both prototypes still require JSON for module payloads, and binary requires tools. The record readers pay for reconstruction before invoking the JSON reader. Binary on the cycle even exceeds JSON after compression. Defer standardization pending larger workloads, independent implementations and direct incremental validation.

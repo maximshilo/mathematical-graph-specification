@@ -20,7 +20,7 @@ python -m pytest -q implementations/python/tests
 | [K₃,₃](../examples/advanced/bipartite-surface.magraspec) | Compare two genus claims for the same rotation | Zero fails and one succeeds. A failed rotation alone cannot decide planarity |
 | [Disconnected graph](../examples/advanced/separate-components.magraspec) | Exchange the two sides of the bridge face | Still valid up to cyclic start |
 | [Triangle](../examples/advanced/certificates.magraspec) | Compare lower and upper bounds | Three colors and a three-clique prove the chromatic number. The matching and cover leave a gap |
-| [Transit](../examples/advanced/transit.magraspec) | Change one stop's entity | A transfer connecting different entities fails structurally |
+| [Transit](../examples/advanced/transit.magraspec) | Change the bus hub's entity | A transfer connecting different entities fails structurally |
 | [Trace with optional data](../examples/advanced/composed.magraspec) | Select the physical layer at ticks 5 and 8 | Zero then one edge. A core path still verifies and aggregate obligations remain unknown |
 | [Flow](../examples/advanced/flow.magraspec) | Compare throughput and cost | Two units can be cheapest at fixed value but suboptimal for maximum flow. Four units meet the cut bound |
 | [Petersen](../examples/advanced/petersen.magraspec) | Change a vertex label consistently | Isomorphism survives but the exact generator claim fails |
