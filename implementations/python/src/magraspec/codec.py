@@ -77,7 +77,7 @@ def _scan(text: str, limits: Limits) -> None:
             depth -= 1
 
 
-def decode(raw: bytes | str, limits: Limits, *, advanced: bool = False) -> dict:
+def _parse(raw: bytes | str, limits: Limits) -> Any:
     if len(raw) > limits.max_bytes:
         raise LimitExceeded
     duplicate = False
@@ -124,13 +124,10 @@ def decode(raw: bytes | str, limits: Limits, *, advanced: bool = False) -> dict:
         raise Invalid("syntax") from exc
     if duplicate:
         raise Invalid("duplicate-key")
-    ver = d.get("magraspec") if isinstance(d, dict) else None
-    if (
-        isinstance(ver, str)
-        and ver != "0.1"
-        and re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", ver)
-    ):
-        raise Invalid("version", "/magraspec")
+    return d
+
+
+def _count(d: Any, limits: Limits) -> int:
     stack = [d]
     count = 0
     while stack:
@@ -142,6 +139,19 @@ def decode(raw: bytes | str, limits: Limits, *, advanced: bool = False) -> dict:
             stack.extend(v)
         elif isinstance(v, dict):
             stack.extend(v.values())
+    return count
+
+
+def decode(raw: bytes | str, limits: Limits, *, advanced: bool = False) -> dict:
+    d = _parse(raw, limits)
+    ver = d.get("magraspec") if isinstance(d, dict) else None
+    if (
+        isinstance(ver, str)
+        and ver != "0.1"
+        and re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", ver)
+    ):
+        raise Invalid("version", "/magraspec")
+    _count(d, limits)
     if not _schema().is_valid(d) or (
         advanced and not _schema("advanced-0.1.schema.json").is_valid(d)
     ):
