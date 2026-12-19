@@ -125,8 +125,6 @@ def _run(a: argparse.Namespace) -> int:
             out = to_graphml(loads(data, limits=limits), allow_lossy=a.allow_lossy)
     else:
         doc = loads(data, limits=limits)
-        if doc._opaque_snapshot is not None:
-            print("Warning: unsupported optional module(s) preserved", file=sys.stderr)
         if a.command == "inspect":
             info = _summary(doc)
             if a.report == "json":

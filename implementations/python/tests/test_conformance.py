@@ -27,6 +27,7 @@ def test_resources():
         assert ((Path(m.__file__).parent / "resources" / p.name).read_bytes()) == p.read_bytes()
 
 
+@pytest.mark.filterwarnings("ignore:Partial validation:magraspec.PartialValidationWarning")
 @pytest.mark.parametrize("name", CASES)
 def test_case(name):
     c = CASES[name]

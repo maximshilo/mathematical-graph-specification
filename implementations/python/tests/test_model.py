@@ -91,8 +91,9 @@ def test_extensions():
     raw = json.dumps(
         dict(magraspec="0.1", vertices=[], edges=[], modules={"org.test:a": env, "org.test:b": env})
     )
-    d = m.loads(raw)
-    assert json.loads(m.dumps(d)) == json.loads(raw)
+    with pytest.warns(m.PartialValidationWarning, match="org.test:a"):
+        d = m.loads(raw)
+        assert json.loads(m.dumps(d)) == json.loads(raw)
     d.graph.add_vertex("a")
     with pytest.raises(ValueError, match="opaque"):
         m.dumps(d)
@@ -110,3 +111,27 @@ def test_extensions():
     reg = m.Registry()
     reg.register(m.Module("org.test:a", "1.0", checks))
     assert m.validate(raw, registry=reg).results[0].status == "error"
+
+
+def test_profile_and_missing_capability():
+    d = m.Document(m.Graph(["x"]))
+    d.require("connected")
+    raw = m.dumps(d)
+    with pytest.raises(m.DocumentError) as caught:
+        m.loads(raw, profile="Core")
+    assert caught.value.report.document == "unsupported"
+    d.modules["magraspec:constraints"]["required"] = False
+    with pytest.warns(m.PartialValidationWarning):
+        assert m.loads(m.dumps(d), profile="Core").modules == d.modules
+    with pytest.raises(ValueError, match="limits"):
+        m.Limits(seconds=float("nan"))
+
+
+def test_module_failure_isolated():
+    def crash(graph, data, path):
+        raise RuntimeError("test")
+
+    reg = m.Registry()
+    reg.register(m.Module("org.demo:demo", "1.0", crash))
+    d = m.Document(modules={"org.demo:demo": {"version": "1.0", "required": True, "data": []}})
+    assert m.validate(d, registry=reg).results == (m.Result("", "failure", "error"),)

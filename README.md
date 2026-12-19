@@ -43,7 +43,18 @@ The triangle meets the requirement. Delete the last edge and the document still 
 - [Design principles](docs/design-principles.md), [terminology](docs/terminology.md), [motivation](docs/motivation.md) and [related work](docs/related-work.md) explain the design.
 - [Use cases](docs/use-cases.md), [feature catalogue](docs/feature-catalogue.md) and [roadmap](ROADMAP.md) distinguish draft capabilities from longer-term goals.
 
-This is an independent proposal. A reference validator and CLI are planned. No stable release or compatibility guarantee exists. For review, start with [how to contribute](CONTRIBUTING.md) or [open an issue](https://github.com/maximshilo/mathematical-graph-specification/issues/new/choose) with a graph that exposes an ambiguity.
+## Try the reference implementation
+
+From a repository checkout with Python 3.11 or newer, install the local candidate and check the proposed build order.
+
+```sh
+python -m pip install ./implementations/python
+magraspec validate examples/advanced/build.magraspec --report json
+```
+
+The [Python guide](https://github.com/maximshilo/mathematical-graph-specification/tree/main/implementations/python) covers the SDK, CLI, offline validation and [adapter limits](docs/interoperability.md). The [release guide](RELEASING.md) describes versioned archives for independent implementers.
+
+This is an independent proposal. No stable release or compatibility guarantee exists. For review, start with [how to contribute](CONTRIBUTING.md) or [open an issue](https://github.com/maximshilo/mathematical-graph-specification/issues/new/choose) with a graph that exposes an ambiguity.
 
 ## Reuse
 

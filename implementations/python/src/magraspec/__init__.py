@@ -8,6 +8,7 @@ from .model import Document, Edge, Graph
 from .modules import Check, Module, Registry
 from .validation import (
     DocumentError,
+    PartialValidationWarning,
     Report,
     Result,
     dump,
@@ -24,6 +25,7 @@ __all__ = [
     "Check",
     "Document",
     "DocumentError",
+    "PartialValidationWarning",
     "Edge",
     "Graph",
     "Invalid",

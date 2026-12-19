@@ -60,6 +60,8 @@ def from_networkx(value: Any) -> Document:
         g.add_vertex(v, attrs=attrs)
     for u, v, data in value.edges(data=True):
         attrs = dict(data)
+        if EDGE_ID in attrs and not isinstance(attrs[EDGE_ID], str):
+            raise ValueError("explicit edge IDs must be strings")
         name = attrs.pop(EDGE_ID, None)
         g.add_edge(u, v, id=name, attrs=attrs)
     return Document(g)
@@ -80,7 +82,8 @@ def _xml(text: str) -> str:
 def to_graphml(value: Document | Graph, *, allow_lossy: bool = False) -> bytes:
     g = _export(value, allow_lossy)
     root = ET.Element(NS + "graphml")
-    graph = ET.Element(NS + "graph", edgedefault="undirected")
+    _, arcs, links = g.scope_stats(None)
+    graph = ET.Element(NS + "graph", edgedefault="directed" if arcs and not links else "undirected")
     keys: dict[tuple[str, str], tuple[str, str]] = {}
 
     def emit(node: ET.Element, scope: str, attrs: Attrs) -> None:
@@ -179,6 +182,8 @@ def from_graphml(raw: bytes, *, limits: Limits | None = None) -> Document:
             c.tag not in {NS + k for k in allowed[kind]} for c in node
         ):
             raise ValueError(f"unsupported GraphML feature in {kind}")
+        if (kind != "data" and (node.text or "").strip()) or (node.tail or "").strip():
+            raise ValueError("unexpected GraphML text")
         if kind == "key":
             key = node.attrib["id"]
             if key in keys:

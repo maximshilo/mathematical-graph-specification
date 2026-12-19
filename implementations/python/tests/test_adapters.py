@@ -45,3 +45,19 @@ def test_loss(convert):
         convert(doc)
     with pytest.warns(UserWarning, match="memberships"):
         convert(doc, allow_lossy=True)
+
+
+def test_independent_reader():
+    from io import BytesIO
+
+    import networkx as nx
+
+    g = Graph(["a", "b", "c"], directed=True)
+    g.add_edge("a", "b", weight=7)
+    external = nx.read_graphml(BytesIO(to_graphml(g)))
+    assert external.is_directed()
+    assert set(external.nodes) == set(g.vertices)
+    assert external["a"]["b"]["weight"] == 7
+    assert from_graphml(
+        b"".join(x.encode() for x in nx.generate_graphml(nx.DiGraph([("a", "b")])))
+    ).graph == Graph(["a", "b"], [("a", "b")], directed=True)

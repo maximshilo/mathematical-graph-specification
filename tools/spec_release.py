@@ -1,10 +1,10 @@
 """Build component archives from the Git index, without requiring the SDK."""
 
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import subprocess
+from hashlib import sha256
+from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +54,7 @@ def build(out: Path, tag: str | None = None) -> None:
         selected = {
             p: b
             for p, b in files.items()
-            if p.startswith(prefixes) or p == "LICENSE" or p.startswith("LICENSES/")
+            if p == "LICENSE" or p.startswith((*prefixes, "LICENSES/"))
         }
         manifest = dict(
             meta,

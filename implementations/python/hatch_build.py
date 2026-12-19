@@ -7,6 +7,10 @@ from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
 class Resources(BuildHookInterface):
     def initialize(self, version, build_data):
+        # Hatch adds parent VCS configuration to sdists by default.
+        for source, destination in list(build_data["force_include"].items()):
+            if destination in (".gitignore", ".hgignore"):
+                del build_data["force_include"][source]
         root = Path(self.root)
         prefix = Path("src/magraspec/resources")
         for resource in [

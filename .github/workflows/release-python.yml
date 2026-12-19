@@ -9,9 +9,24 @@ jobs:
     uses: ./.github/workflows/specification-ci.yml
   python:
     uses: ./.github/workflows/python-ci.yml
+  target:
+    runs-on: ubuntu-latest
+    outputs:
+      index: ${{ steps.route.outputs.index }}
+    steps:
+      - id: route
+        name: Select the index from the release suffix
+        run: |
+          if [[ "$GITHUB_REF_NAME" =~ ^python/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "index=pypi" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_REF_NAME" =~ ^python/v[0-9]+\.[0-9]+\.[0-9]+(a|b|rc|\.dev)[0-9]+$ ]]; then
+            echo "index=testpypi" >> "$GITHUB_OUTPUT"
+          else
+            exit 1
+          fi
   publish:
-    needs: [specification, python]
-    environment: pypi
+    needs: [specification, python, target]
+    environment: ${{ needs.target.outputs.index }}
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -21,8 +36,10 @@ jobs:
           name: python-distributions
           path: dist
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: ${{ needs.target.outputs.index == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
   release:
-    needs: publish
+    needs: [publish, target]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -39,5 +56,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=()
-          if [[ "$GITHUB_REF_NAME" =~ (a|b|rc|dev)[0-9]+ ]]; then flags+=(--prerelease); fi
+          if [[ "${{ needs.target.outputs.index }}" == testpypi ]]; then flags+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" --verify-tag "${flags[@]}" --title "MaGraSpec Python ${GITHUB_REF_NAME#python/v}" --notes-file implementations/python/CHANGELOG.md dist/*

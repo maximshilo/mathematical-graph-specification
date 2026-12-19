@@ -1,15 +1,15 @@
 """Check public documents and corpus shapes independently of the SDK."""
 
 import json
-from decimal import Decimal
-from pathlib import Path
 import re
+from decimal import Decimal
 from hashlib import sha256
-from zipfile import ZipFile
+from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 from jsonschema import Draft202012Validator
-from spec_release import ROOT, build, GROUPS
+from spec_release import GROUPS, ROOT, build
 
 
 def read(p):
@@ -65,7 +65,7 @@ def check():
                                 path = (ROOT / filename).parent / target.split("#")[0]
                                 assert path.exists(), (filename, target)
                         for block in re.findall(
-                            r"```json\n(.*?)```", data.decode(), re.S
+                            r"```json\n(.*?)```", data.decode(), re.DOTALL
                         ):
                             json.loads(block)
     print(f"Checked {len(cases)} cases, schemas, links and {len(GROUPS)} archives")

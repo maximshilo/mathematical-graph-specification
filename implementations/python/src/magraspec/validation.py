@@ -33,6 +33,10 @@ class Report:
         }
 
 
+class PartialValidationWarning(UserWarning):
+    """An opaque optional module was preserved without semantic checks."""
+
+
 class DocumentError(ValueError):
     def __init__(self, report: Report):
         self.report = report
@@ -168,6 +172,15 @@ def loads(source: str | bytes, **options: Any) -> Document:
     doc, report = _pipeline(source, mode="structural", **options)
     if report.document != "valid" or doc is None:
         raise DocumentError(report)
+    if doc._opaque_snapshot is not None:
+        import warnings
+
+        names = ", ".join(r.path for r in report.results if r.code == "optional-module")
+        warnings.warn(
+            f"Partial validation: preserving unsupported modules {names}",
+            PartialValidationWarning,
+            stacklevel=2,
+        )
     return doc
 
 

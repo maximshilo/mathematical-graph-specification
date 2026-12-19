@@ -3,13 +3,13 @@
 import argparse
 import hashlib
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tarfile
-from tempfile import TemporaryDirectory
 import tomllib
 import venv
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,10 +48,32 @@ def audit(files: list[Path]) -> None:
             z.read(f"magraspec-{VERSION}.dist-info/licenses/LICENSE")
             == (ROOT / "LICENSES/Apache-2.0.txt").read_bytes()
         )
-        for name in z.namelist() + tar.getnames():
-            assert all(
-                x not in name for x in (".mgs-work", "AGENTS.md", "__pycache__", ".pyc")
-            ), name
+        payload = {"magraspec/" + p.name for p in (PKG / "src/magraspec").glob("*.py")}
+        payload.add("magraspec/py.typed")
+        payload.update("magraspec/resources/" + p.name for p in resources)
+        wheel_files = payload | {
+            f"magraspec-{VERSION}.dist-info/{p}"
+            for p in (
+                "WHEEL",
+                "METADATA",
+                "entry_points.txt",
+                "licenses/LICENSE",
+                "RECORD",
+            )
+        }
+        sdist_files = {prefix + "src/" + name for name in payload} | {
+            prefix + name
+            for name in (
+                "CHANGELOG.md",
+                "LICENSE",
+                "README.md",
+                "pyproject.toml",
+                "hatch_build.py",
+                "PKG-INFO",
+            )
+        }
+        assert set(z.namelist()) == wheel_files, set(z.namelist()) ^ wheel_files
+        assert set(tar.getnames()) == sdist_files, set(tar.getnames()) ^ sdist_files
 
 
 def smoke(artifact: Path, directory: Path) -> None:

@@ -1,6 +1,7 @@
 """Strict JSON decoding, shape checks and conversion to the abstract model."""
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
@@ -24,7 +25,7 @@ class Limits:
     seconds: float = 30
 
     def __post_init__(self):
-        if any(x < 0 for x in vars(self).values()):
+        if not math.isfinite(self.seconds) or any(x < 0 for x in vars(self).values()):
             raise ValueError("limits must be nonnegative")
 
 
