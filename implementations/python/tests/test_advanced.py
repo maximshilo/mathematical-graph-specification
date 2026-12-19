@@ -128,3 +128,27 @@ def test_flow_balance_is_not_feasibility():
     assert check(doc).results[5].status == "refuted"
     rows[5]["flow"]["ghost"] = 1
     assert check(doc).document == "invalid"
+
+
+def test_expansion_limits():
+    import networkx as nx
+
+    from magraspec.families import expand, size
+
+    rows = sample("implicit")["modules"]["magraspec:families"]["data"]
+    assert size(rows[2]) == (10**9, 499999999500000000)
+    with pytest.raises(m.LimitExceeded):
+        expand(rows[2], max_items=10**6)
+    g = expand(rows[0], max_items=25)
+    assert g == m.load(EX / "petersen.magraspec", profile="Advanced").graph
+    assert {frozenset((int(e.source), int(e.target))) for e in g.edges} == {
+        frozenset(pair) for pair in nx.petersen_graph().edges
+    }
+    assert set(expand(rows[1], max_items=6).vertices) == {"a", "b", "c"}
+    assert expand(dict(family="complete", n=4), max_items=10).edge_count == 6
+    doc = sample("petersen")
+    assert check(doc, limits=m.Limits(max_work=1)).requirements == "unknown"
+    doc["vertices"][0] = "zero"
+    for pair in doc["edges"]:
+        pair[:] = ["zero" if v == "0" else v for v in pair]
+    assert check(doc).requirements == "violated"

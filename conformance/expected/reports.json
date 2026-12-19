@@ -1157,5 +1157,32 @@
         "status": "error"
       }
     ]
+  },
+  "implicit": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "petersen": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:families/data/0",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "invalid-step": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:families/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
   }
 }

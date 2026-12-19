@@ -23,6 +23,7 @@
     "magraspec:structures": "0.1",
     "magraspec:layers": "0.1",
     "magraspec:temporal": "0.1",
-    "magraspec:optimization": "0.1"
+    "magraspec:optimization": "0.1",
+    "magraspec:families": "0.1"
   }
 }

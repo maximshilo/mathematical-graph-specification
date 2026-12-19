@@ -89,6 +89,18 @@
               "data": { "$ref": "#/$defs/optimization" }
             }
           }
+        },
+        "magraspec:families": {
+          "if": {
+            "properties": {
+              "version": { "const": "0.1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": { "$ref": "#/$defs/families" }
+            }
+          }
         }
       }
     }
@@ -626,6 +638,47 @@
               "total": { "type": "integer" }
             },
             "required": ["test", "kind", "source", "sink", "value", "flow", "prices", "total"],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "family": { "const": "petersen" },
+              "n": { "$ref": "#/$defs/nat" },
+              "labels": { "$ref": "#/$defs/ids" },
+              "kind": { "enum": ["claim", "require"] },
+              "k": { "$ref": "#/$defs/nat" }
+            },
+            "required": ["family", "n", "k"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "family": { "const": "complete" },
+              "n": { "$ref": "#/$defs/nat" },
+              "labels": { "$ref": "#/$defs/ids" },
+              "kind": { "enum": ["claim", "require"] }
+            },
+            "required": ["family", "n"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "family": { "const": "cycle" },
+              "n": { "$ref": "#/$defs/nat" },
+              "labels": { "$ref": "#/$defs/ids" },
+              "kind": { "enum": ["claim", "require"] }
+            },
+            "required": ["family", "n"],
             "additionalProperties": false
           }
         ]

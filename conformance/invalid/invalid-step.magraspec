@@ -1,0 +1,18 @@
+{
+  "magraspec": "0.1",
+  "vertices": [],
+  "edges": [],
+  "modules": {
+    "magraspec:families": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "family": "petersen",
+          "n": 4,
+          "k": 2
+        }
+      ]
+    }
+  }
+}

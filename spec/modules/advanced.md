@@ -68,3 +68,15 @@ A `magraspec:optimization` record selects distinct existing source and sink vert
 - **minimum-cost** minimizes the sum of flow times cost at fixed value. Verify feasibility, reported total, and one price per vertex. For each arc u to v put r = cost + price(u) − price(v). Require r ≥ 0 if flow is below capacity, and r ≤ 0 if flow is positive. Both conditions apply to interior flows.
 
 These checks certify the submitted primal and dual data. Failed prices or cuts alone do not establish suboptimality. See [two units versus four](../../examples/advanced/flow.magraspec).
+
+## 11.7 Bounded families
+
+A `magraspec:families` record denotes a separate finite graph. It never populates core arrays. Indices start at zero. Use canonical unsigned decimal vertex names or supply exactly one distinct label per index. Generate anonymous undirected edges in default with no attributes or extra relations.
+
+| Family | Parameters and edges | Vertex and edge counts |
+| --- | --- | --- |
+| complete | n ≥ 0, all i < j < n | n, n(n−1)/2 |
+| cycle | n ≥ 3, join each i to (i+1) mod n | n, n |
+| petersen | 0 < 2k < n. For 0 ≤ i < n join i to (i+1) mod n, i to n+i and n+i to n+((i+k) mod n). | 2n, 3n |
+
+Parameter and label conditions MUST hold. Without kind the record is an implicit instance. With kind verify exact named graph equality against the whole core, ignoring metadata and modules. Expansion MUST require an explicit finite item budget from the caller. Compute both counts without overflow before allocation. Refuse expansion above the sum budget and report unknown for an incomplete comparison. Never execute arbitrary generators. Compare the [implicit instances](../../examples/advanced/implicit.magraspec) and [explicit Petersen example](../../examples/advanced/petersen.magraspec).

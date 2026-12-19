@@ -743,6 +743,30 @@
       "mode": "full",
       "shape": "pass",
       "rule": "11.6"
+    },
+    {
+      "id": "implicit",
+      "input": "../examples/advanced/implicit.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.7"
+    },
+    {
+      "id": "petersen",
+      "input": "../examples/advanced/petersen.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.7"
+    },
+    {
+      "id": "invalid-step",
+      "input": "invalid/invalid-step.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.7"
     }
   ],
   "equivalentGraphs": [
