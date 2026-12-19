@@ -17,6 +17,8 @@
   },
   "advancedSchema": "schemas/advanced-0.1.schema.json",
   "advancedModules": {
-    "magraspec:hypergraph": "0.1"
+    "magraspec:hypergraph": "0.1",
+    "magraspec:curves": "0.1",
+    "magraspec:embedding": "0.1"
   }
 }

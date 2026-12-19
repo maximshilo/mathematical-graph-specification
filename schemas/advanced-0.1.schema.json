@@ -17,6 +17,30 @@
               "data": { "$ref": "#/$defs/hypergraph" }
             }
           }
+        },
+        "magraspec:curves": {
+          "if": {
+            "properties": {
+              "version": { "const": "0.1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": { "$ref": "#/$defs/curves" }
+            }
+          }
+        },
+        "magraspec:embedding": {
+          "if": {
+            "properties": {
+              "version": { "const": "0.1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": { "$ref": "#/$defs/embedding" }
+            }
+          }
         }
       }
     }
@@ -67,6 +91,130 @@
           "attrs": { "$ref": "#/$defs/attrs" }
         },
         "required": ["id", "incidences"],
+        "additionalProperties": false
+      }
+    },
+    "dart": {
+      "type": "array",
+      "prefixItems": [
+        { "$ref": "#/$defs/id" },
+        {
+          "enum": [
+            0,
+            1
+          ]
+        }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "curves": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "edge": { "$ref": "#/$defs/id" },
+              "style": { "enum": ["polyline"] },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    { "type": "number" },
+                    { "type": "number" }
+                  ],
+                  "items": false,
+                  "minItems": 2
+                },
+                "minItems": 2
+              }
+            },
+            "required": ["edge", "style", "points"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "edge": { "$ref": "#/$defs/id" },
+              "style": { "const": "cubic" },
+              "points": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "number" },
+                      { "type": "number" }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "number" },
+                      { "type": "number" }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "number" },
+                      { "type": "number" }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "number" },
+                      { "type": "number" }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  }
+                ],
+                "items": false,
+                "minItems": 4
+              }
+            },
+            "required": ["edge", "style", "points"],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "embedding": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": { "$ref": "#/$defs/id" },
+          "kind": { "enum": ["claim", "require"] },
+          "rotation": {
+            "type": "object",
+            "propertyNames": { "$ref": "#/$defs/id" },
+            "additionalProperties": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/dart" }
+            }
+          },
+          "genus": { "$ref": "#/$defs/nat" },
+          "faces": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/dart" },
+              "minItems": 1
+            }
+          }
+        },
+        "required": ["kind", "rotation", "genus"],
         "additionalProperties": false
       }
     }

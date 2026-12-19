@@ -1,0 +1,77 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["a", "b", "c", "d"],
+  "edges": [
+    {
+      "id": "l",
+      "from": "a",
+      "to": "a"
+    },
+    {
+      "id": "h",
+      "from": "c",
+      "to": "d"
+    }
+  ],
+  "modules": {
+    "magraspec:embedding": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "require",
+          "rotation": {
+            "a": [
+              [
+                "l",
+                0
+              ],
+              [
+                "l",
+                1
+              ]
+            ],
+            "b": [],
+            "c": [
+              [
+                "h",
+                0
+              ]
+            ],
+            "d": [
+              [
+                "h",
+                1
+              ]
+            ]
+          },
+          "genus": 0,
+          "faces": [
+            [
+              [
+                "h",
+                1
+              ],
+              [
+                "h",
+                0
+              ]
+            ],
+            [
+              [
+                "l",
+                0
+              ]
+            ],
+            [
+              [
+                "l",
+                1
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

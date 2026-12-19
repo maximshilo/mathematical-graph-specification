@@ -885,5 +885,54 @@
         "status": "error"
       }
     ]
+  },
+  "cube": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:embedding/data/0",
+        "code": "claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "bipartite-surface": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:embedding/data/0",
+        "code": "claim",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/magraspec:embedding/data/1",
+        "code": "claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "separate-components": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:embedding/data/0",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "broken-rotation": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:embedding/data/0",
+        "code": "claim",
+        "status": "refuted"
+      }
+    ]
   }
 }

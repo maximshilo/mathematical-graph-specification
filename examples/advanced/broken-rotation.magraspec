@@ -1,0 +1,35 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["a"],
+  "edges": [
+    {
+      "id": "l",
+      "from": "a",
+      "to": "a"
+    }
+  ],
+  "modules": {
+    "magraspec:embedding": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "claim",
+          "rotation": {
+            "a": [
+              [
+                "l",
+                0
+              ],
+              [
+                "l",
+                0
+              ]
+            ]
+          },
+          "genus": 0
+        }
+      ]
+    }
+  }
+}

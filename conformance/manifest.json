@@ -631,6 +631,38 @@
       "mode": "full",
       "shape": "fail",
       "rule": "11.1"
+    },
+    {
+      "id": "cube",
+      "input": "../examples/advanced/cube.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.2"
+    },
+    {
+      "id": "bipartite-surface",
+      "input": "../examples/advanced/bipartite-surface.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.2"
+    },
+    {
+      "id": "separate-components",
+      "input": "../examples/advanced/separate-components.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.2"
+    },
+    {
+      "id": "broken-rotation",
+      "input": "../examples/advanced/broken-rotation.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.2"
     }
   ],
   "equivalentGraphs": [

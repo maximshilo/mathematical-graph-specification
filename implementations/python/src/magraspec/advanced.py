@@ -72,4 +72,10 @@ def hyperdegree(
 
 
 def modules() -> tuple[Module, ...]:
-    return (Module("magraspec:hypergraph", "0.1", _hypergraph),)
+    from . import topology
+
+    return (
+        Module("magraspec:hypergraph", "0.1", _hypergraph),
+        Module("magraspec:curves", "0.1", topology.curves),
+        Module("magraspec:embedding", "0.1", topology.embeddings),
+    )
