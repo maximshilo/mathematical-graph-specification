@@ -43,3 +43,52 @@ def layer_edges(view: dict, layer: str) -> set[str]:
     if layer not in view["layers"]:
         raise KeyError(layer)
     return {link["edge"] for link in view["links"] if layer in (link["fromLayer"], link["toLayer"])}
+
+
+def temporal(g: Graph, data: list, path: str) -> list[Check]:
+    names = set()
+    for i, row in enumerate(data):
+        p = f"{path}/{i}"
+        domain(row["id"] not in names, p)
+        names.add(row["id"])
+        scheduled = set()
+        for s in row["schedules"]:
+            key = s["edge"]
+            edges(g, [key], p)
+            domain(key not in scheduled, p)
+            scheduled.add(key)
+            previous = None
+            for start, end in s["intervals"]:
+                domain(start < end and (previous is None or previous <= start), p)
+                previous = end
+            events = s["events"]
+            domain(all(a["at"] <= b["at"] for a, b in zip(events, events[1:], strict=False)), p)
+    return []
+
+
+def snapshot(g: Graph, timeline: dict, tick: int) -> Graph:
+    """Project at one integer tick of a validated timeline. Keep isolates and static edges."""
+    if type(tick) is not int or abs(tick) > 9007199254740991:
+        raise ValueError("invalid tick")
+    inactive = {
+        s["edge"]
+        for s in timeline["schedules"]
+        if not any(a <= tick < b for a, b in s["intervals"])
+        and not any(e["at"] == tick for e in s["events"])
+    }
+    out = Graph(attrs=g.attrs)
+    for v, attrs in g.vertices.items():
+        out.add_vertex(v, attrs=attrs)
+    for name, attrs in g.relations.items():
+        out.add_relation(name, attrs=attrs)
+    for edge in g.edges:
+        if edge.id not in inactive:
+            out.add_edge(
+                edge.source,
+                edge.target,
+                id=edge.id,
+                directed=edge.directed,
+                attrs=edge.attrs,
+                relations=edge.relations,
+            )
+    return out

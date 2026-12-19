@@ -1089,5 +1089,21 @@
         "status": "error"
       }
     ]
+  },
+  "trace": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "overlap": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:temporal/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
   }
 }

@@ -65,6 +65,18 @@
               "data": { "$ref": "#/$defs/layers" }
             }
           }
+        },
+        "magraspec:temporal": {
+          "if": {
+            "properties": {
+              "version": { "const": "0.1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": { "$ref": "#/$defs/temporal" }
+            }
+          }
         }
       }
     }
@@ -456,6 +468,54 @@
           }
         },
         "required": ["id", "layers", "occurrences", "links"],
+        "additionalProperties": false
+      }
+    },
+    "temporal": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "unit": { "enum": ["tick", "s", "ms", "us", "ns"] },
+          "origin": { "$ref": "#/$defs/id" },
+          "schedules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "edge": { "$ref": "#/$defs/id" },
+                "intervals": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "integer" },
+                      { "type": "integer" }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  }
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "at": { "type": "integer" },
+                      "attrs": { "$ref": "#/$defs/attrs" }
+                    },
+                    "required": ["at"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["edge", "intervals", "events"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["id", "unit", "origin", "schedules"],
         "additionalProperties": false
       }
     }

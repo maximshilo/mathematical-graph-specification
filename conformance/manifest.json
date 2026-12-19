@@ -711,6 +711,22 @@
       "mode": "full",
       "shape": "pass",
       "rule": "11.4"
+    },
+    {
+      "id": "trace",
+      "input": "../examples/advanced/trace.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.5"
+    },
+    {
+      "id": "overlap",
+      "input": "invalid/overlap.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.5"
     }
   ],
   "equivalentGraphs": [

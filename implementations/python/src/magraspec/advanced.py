@@ -80,4 +80,5 @@ def modules() -> tuple[Module, ...]:
         Module("magraspec:embedding", "0.1", topology.embeddings),
         Module("magraspec:structures", "0.1", structures.structures),
         Module("magraspec:layers", "0.1", networks.layers),
+        Module("magraspec:temporal", "0.1", networks.temporal),
     )

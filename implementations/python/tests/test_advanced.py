@@ -89,3 +89,27 @@ def test_layer_views():
     assert layer_edges(view, "bus") == {"change", "drive"}
     view["links"].append(view["links"][1])
     assert check(doc).results[0].code == "domain"
+
+
+def test_snapshot():
+    from magraspec.networks import layer_edges, snapshot
+
+    doc = m.load(EX / "trace.magraspec", profile="Advanced")
+    t = doc.modules["magraspec:temporal"]["data"][0]
+    view = doc.modules["magraspec:layers"]["data"][0]
+    assert layer_edges(view, "physical") == layer_edges(view, "logical") == {"line"}
+    for i, ids in [
+        (-1, set()),
+        (0, {"line"}),
+        (5, {"packet"}),
+        (7, set()),
+        (8, {"line", "packet"}),
+        (10, set()),
+    ]:
+        g = snapshot(doc.graph, t, i)
+        assert {e.id for e in g.edges} == ids and g.vertex_count == 2
+    assert doc.graph.edge_count == 2
+    doc.graph.add_edge("a", "b")
+    assert snapshot(doc.graph, t, -1).edge_count == 1
+    t["schedules"][1]["events"].reverse()
+    assert m.validate(doc, profile="Advanced").document == "invalid"
