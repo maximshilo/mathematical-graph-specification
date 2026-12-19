@@ -45,11 +45,11 @@ The triangle meets the requirement. Delete the last edge and the document still 
 
 ## Try the reference implementation
 
-From a repository checkout with Python 3.11 or newer, install the local candidate and check the proposed build order.
+With Python 3.11 or newer, install the [release candidate](https://pypi.org/project/magraspec/0.1.0rc1/) and validate the triangle you saved above.
 
 ```sh
-python -m pip install ./implementations/python
-magraspec validate examples/advanced/build.magraspec --report json
+python -m pip install magraspec==0.1.0rc1
+magraspec validate triangle.magraspec --report json
 ```
 
 The [Python guide](https://github.com/maximshilo/mathematical-graph-specification/tree/main/implementations/python) covers the SDK, CLI, offline validation and [adapter limits](docs/interoperability.md). The [release guide](RELEASING.md) describes versioned archives for independent implementers.

@@ -13,17 +13,24 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       index: ${{ steps.route.outputs.index }}
+      prerelease: ${{ steps.route.outputs.prerelease }}
     steps:
       - id: route
-        name: Select the index from the release suffix
+        name: Select package index and GitHub release type
         run: |
+          prerelease=true
           if [[ "$GITHUB_REF_NAME" =~ ^python/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "index=pypi" >> "$GITHUB_OUTPUT"
-          elif [[ "$GITHUB_REF_NAME" =~ ^python/v[0-9]+\.[0-9]+\.[0-9]+(a|b|rc|\.dev)[0-9]+$ ]]; then
-            echo "index=testpypi" >> "$GITHUB_OUTPUT"
+            index=pypi
+            prerelease=false
+          elif [[ "$GITHUB_REF_NAME" =~ ^python/v[0-9]+\.[0-9]+\.[0-9]+rc[0-9]+$ ]]; then
+            index=pypi
+          elif [[ "$GITHUB_REF_NAME" =~ ^python/v[0-9]+\.[0-9]+\.[0-9]+(a|b|\.dev)[0-9]+$ ]]; then
+            index=testpypi
           else
             exit 1
           fi
+          echo "index=$index" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
   publish:
     needs: [specification, python, target]
     environment: ${{ needs.target.outputs.index }}
@@ -56,5 +63,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=()
-          if [[ "${{ needs.target.outputs.index }}" == testpypi ]]; then flags+=(--prerelease); fi
+          if [[ "${{ needs.target.outputs.prerelease }}" == true ]]; then flags+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" --verify-tag "${flags[@]}" --title "MaGraSpec Python ${GITHUB_REF_NAME#python/v}" --notes-file implementations/python/CHANGELOG.md dist/*

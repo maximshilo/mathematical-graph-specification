@@ -34,7 +34,8 @@ For each Python index, configure its own [Trusted Publisher](https://docs.pypi.o
 | Tag example | Destination after approval |
 | --- | --- |
 | `spec/v0.1.0-draft.1` | GitHub specification prerelease with four archives and checksums |
-| `python/v0.1.0rc1` | TestPyPI and a GitHub prerelease with the wheel and source distribution |
+| `python/v0.1.0b1` | TestPyPI and a GitHub prerelease, also used for alpha and development versions |
+| `python/v0.1.0rc1` | Production PyPI and a GitHub prerelease with the wheel and source distribution |
 | `python/v0.1.0` | Production PyPI and GitHub after a separate final version change |
 
 The Python workflow accepts final versions and numbered a, b, rc and .dev suffixes. The package job checks the tag against the metadata before publication. The publishing job can request an identity token but cannot write repository contents. A separate job attaches the same files to the GitHub release. If the index upload succeeds and the GitHub step fails, rerun only the failed job. When testing an untrusted preview index, install runtime dependencies from the normal trusted index first and use `--no-deps` for the pinned preview.

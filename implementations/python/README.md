@@ -2,9 +2,20 @@
 
 Python **0.1.0rc1** implements the [Mathematical Graph Specification](https://github.com/maximshilo/mathematical-graph-specification) **0.1.0-draft.1**, wire version **0.1**. It reads, writes and validates MaGraSpec-JSON using bundled schemas. It supports the Core and Standard profiles, including constraints, coordinates and topological orders. The draft and Python API may change.
 
+## Install the release candidate
+
+Use Python 3.11 or newer in a fresh virtual environment.
+
+```sh
+python -m pip install magraspec==0.1.0rc1
+magraspec --version
+```
+
+For both optional adapters, install `"magraspec[all]==0.1.0rc1"`. The Python examples below run without a repository checkout.
+
 ## Install from a checkout
 
-Use Python 3.11 or newer in a fresh virtual environment. Run the example commands from the repository root.
+Run these commands from the repository root.
 
 ```sh
 python -m pip install "./implementations/python[all]"
