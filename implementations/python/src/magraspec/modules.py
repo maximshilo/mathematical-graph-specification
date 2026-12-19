@@ -80,9 +80,14 @@ STANDARD = (
 
 class Registry:
     def __init__(self, profile: str = "Standard"):
-        if profile not in ("Core", "Standard"):
+        if profile not in ("Core", "Standard", "Advanced"):
             raise ValueError("unknown profile")
-        self._modules = {(m.name, m.version): m for m in STANDARD if profile == "Standard"}
+        self._modules = {(m.name, m.version): m for m in STANDARD if profile != "Core"}
+        self.advanced = profile == "Advanced"
+        if self.advanced:
+            from .advanced import modules
+
+            self._modules.update(((m.name, m.version), m) for m in modules())
 
     def register(self, module: Module) -> None:
         key = (module.name, module.version)

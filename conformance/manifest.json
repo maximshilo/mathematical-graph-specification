@@ -591,6 +591,222 @@
       "profile": "Standard",
       "mode": "full",
       "shape": "pass"
+    },
+    {
+      "id": "multicast",
+      "input": "../examples/advanced/multicast.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.1"
+    },
+    {
+      "id": "multicast-standard",
+      "input": "../examples/advanced/multicast.magraspec",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.1"
+    },
+    {
+      "id": "missing-head",
+      "input": "invalid/missing-head.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.1"
+    },
+    {
+      "id": "absent-member",
+      "input": "invalid/absent-member.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.1"
+    },
+    {
+      "id": "bad-role",
+      "input": "invalid/bad-role.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "fail",
+      "rule": "11.1"
+    },
+    {
+      "id": "cube",
+      "input": "../examples/advanced/cube.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.2"
+    },
+    {
+      "id": "bipartite-surface",
+      "input": "../examples/advanced/bipartite-surface.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.2"
+    },
+    {
+      "id": "separate-components",
+      "input": "../examples/advanced/separate-components.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.2"
+    },
+    {
+      "id": "broken-rotation",
+      "input": "../examples/advanced/broken-rotation.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.2"
+    },
+    {
+      "id": "certificates",
+      "input": "../examples/advanced/certificates.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.3"
+    },
+    {
+      "id": "certificates-skipped",
+      "input": "../examples/advanced/certificates.magraspec",
+      "profile": "Advanced",
+      "mode": "structural",
+      "shape": "pass",
+      "rule": "11.3"
+    },
+    {
+      "id": "precedence",
+      "input": "../examples/advanced/precedence.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.3"
+    },
+    {
+      "id": "wrong-projection",
+      "input": "invalid/wrong-projection.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.3"
+    },
+    {
+      "id": "transit",
+      "input": "../examples/advanced/transit.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.4"
+    },
+    {
+      "id": "false-transfer",
+      "input": "invalid/false-transfer.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.4"
+    },
+    {
+      "id": "trace",
+      "input": "../examples/advanced/trace.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.5"
+    },
+    {
+      "id": "overlap",
+      "input": "invalid/overlap.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.5"
+    },
+    {
+      "id": "flow",
+      "input": "../examples/advanced/flow.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.6"
+    },
+    {
+      "id": "negative-capacity",
+      "input": "invalid/negative-capacity.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.6"
+    },
+    {
+      "id": "implicit",
+      "input": "../examples/advanced/implicit.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.7"
+    },
+    {
+      "id": "petersen",
+      "input": "../examples/advanced/petersen.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.7"
+    },
+    {
+      "id": "invalid-step",
+      "input": "invalid/invalid-step.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.7"
+    },
+    {
+      "id": "composed",
+      "input": "../examples/advanced/composed.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
+    },
+    {
+      "id": "composed-core",
+      "input": "../examples/advanced/composed.magraspec",
+      "profile": "Core",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
+    },
+    {
+      "id": "minimal-advanced",
+      "input": "../examples/basic/triangle.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
+    },
+    {
+      "id": "future-hypergraph",
+      "input": "../examples/advanced/future-hypergraph.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
+    },
+    {
+      "id": "opaque-to-standard",
+      "input": "invalid/bad-role.magraspec",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.8"
     }
   ],
   "equivalentGraphs": [

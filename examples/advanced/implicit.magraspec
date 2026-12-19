@@ -1,0 +1,16 @@
+{
+  "magraspec": "0.1",
+  "vertices": [],
+  "edges": [],
+  "modules": {
+    "magraspec:families": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {"family": "petersen", "n": 5, "k": 2},
+        {"family": "cycle", "n": 3, "labels": ["a", "b", "c"]},
+        {"family": "complete", "n": 1000000000}
+      ]
+    }
+  }
+}

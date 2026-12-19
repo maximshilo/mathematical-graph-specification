@@ -1,5 +1,11 @@
 # Changes
 
+## 0.1.0-draft.2 · Unreleased
+
+- Propose the opt-in Advanced profile with attributed hyperedges ([MEP 0003](proposals/0003-hypergraph.md)).
+- Add curve and orientable embedding witnesses, mathematical structures, multilayer and temporal networks, integral optimization and bounded families in [chapter 11](spec/modules/advanced.md).
+- Retain the Core and Standard schemas and default behavior. Compare the two [encoding prototypes](proposals/0010-encodings.md) separately from JSON. See the [review guide](docs/advanced-review.md).
+
 ## 0.1.0-draft.1 · 2026-12-19
 
 - Prepared the first numbered specification preview with a machine-readable manifest and independently downloadable schema, example and conformance bundles. Python tools follow a separate release cycle.

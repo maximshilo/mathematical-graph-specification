@@ -1,5 +1,10 @@
 # MaGraSpec Python
 
+## 0.1.0rc2 · Unreleased
+
+- Add opt-in Advanced validation, scoped witness checks, temporal snapshots and bounded generators for specification draft 2. Retain Standard as the default.
+- Add experimental text and binary record APIs with comparative benchmarks.
+
 ## 0.1.0rc1
 
 First candidate targeting specification 0.1.0-draft.1. Includes the graph model, offline reader and writer, validation reports, CLI and optional NetworkX and GraphML support.

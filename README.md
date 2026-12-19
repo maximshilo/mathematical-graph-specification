@@ -2,7 +2,7 @@
 
 An open, extensible specification for the representation, exchange and validation of mathematical graph structures.
 
-**0.1.0-draft.1 · Working draft for review** · [Read the specification](spec/README.md) · [Browse examples](examples/) · [MaGraSpec Schema](schemas/magraspec-0.1.schema.json)
+**0.1.0-draft.2 · Working draft for review** · [Read the specification](spec/README.md) · [Browse examples](examples/) · [MaGraSpec Schema](schemas/magraspec-0.1.schema.json)
 
 Using an earlier `.mgs` file? Follow the [migration guide](proposals/0002-magraspec.md#converting-an-earlier-draft) before validating it.
 
@@ -34,6 +34,10 @@ Now require each vertex to have degree two. Merge the following object into the 
 ```
 
 The triangle meets the requirement. Delete the last edge and the document still describes a graph, but two vertices have degree one. A validator can report precisely which requirement failed. See the [complete square example](examples/mathematical/square.magraspec) and [expected reports](conformance/README.md).
+
+## Review draft 2
+
+The [review guide](docs/advanced-review.md) walks through the opt-in [Advanced profile](spec/modules/advanced.md), from multicast and temporal networks to embeddings, flow certificates and bounded generators. Use the branch checkout for these features. The published Python candidate below targets draft 1.
 
 ## Explore the draft
 

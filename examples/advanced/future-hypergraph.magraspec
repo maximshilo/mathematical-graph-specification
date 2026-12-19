@@ -1,0 +1,6 @@
+{
+  "magraspec": "0.1",
+  "vertices": [],
+  "edges": [],
+  "modules": {"magraspec:hypergraph": {"version": "0.2", "required": false, "data": {"unknown": 1}}}
+}

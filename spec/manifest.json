@@ -1,14 +1,29 @@
 {
   "name": "MaGraSpec",
-  "revision": "0.1.0-draft.1",
+  "revision": "0.1.0-draft.2",
   "wire": "0.1",
   "encoding": "MaGraSpec-JSON",
   "schema": "schemas/magraspec-0.1.schema.json",
   "reportSchema": "schemas/report-0.1.schema.json",
-  "profiles": ["Core", "Standard"],
+  "profiles": [
+    "Core",
+    "Standard",
+    "Advanced"
+  ],
   "modules": {
     "magraspec:constraints": "0.1",
     "magraspec:geometry": "0.1",
     "magraspec:order": "0.1"
+  },
+  "advancedSchema": "schemas/advanced-0.1.schema.json",
+  "advancedModules": {
+    "magraspec:hypergraph": "0.1",
+    "magraspec:curves": "0.1",
+    "magraspec:embedding": "0.1",
+    "magraspec:structures": "0.1",
+    "magraspec:layers": "0.1",
+    "magraspec:temporal": "0.1",
+    "magraspec:optimization": "0.1",
+    "magraspec:families": "0.1"
   }
 }

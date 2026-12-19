@@ -84,7 +84,7 @@ def _pipeline(
 
     try:
         guard()
-        data = decode(source, limits)
+        data = decode(source, limits, advanced=capabilities.advanced)
         guard()
         doc = construct(data)
         selected = capabilities.resolve(doc)

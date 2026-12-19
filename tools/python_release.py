@@ -96,6 +96,16 @@ def smoke(artifact: Path, directory: Path) -> None:
     run(py, "-m", "pip", "check", cwd=directory)
     run(bin / "magraspec", "--version", cwd=directory)
     run(
+        bin / "magraspec",
+        "validate",
+        ROOT / "examples/advanced/cube.magraspec",
+        "--profile",
+        "Advanced",
+        "--report",
+        "json",
+        cwd=directory,
+    )
+    run(
         py,
         "-I",
         "-m",

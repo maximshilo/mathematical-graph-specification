@@ -1,0 +1,47 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["a", "b", "c", "x", "y", "z"],
+  "edges": [
+    {"id": "ax", "from": "a", "to": "x"},
+    {"id": "ay", "from": "a", "to": "y"},
+    {"id": "az", "from": "a", "to": "z"},
+    {"id": "bx", "from": "b", "to": "x"},
+    {"id": "by", "from": "b", "to": "y"},
+    {"id": "bz", "from": "b", "to": "z"},
+    {"id": "cx", "from": "c", "to": "x"},
+    {"id": "cy", "from": "c", "to": "y"},
+    {"id": "cz", "from": "c", "to": "z"}
+  ],
+  "modules": {
+    "magraspec:embedding": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "claim",
+          "genus": 0,
+          "rotation": {
+            "a": [["ax", 0], ["ay", 0], ["az", 0]],
+            "b": [["bx", 0], ["by", 0], ["bz", 0]],
+            "c": [["cx", 0], ["cy", 0], ["cz", 0]],
+            "x": [["ax", 1], ["bx", 1], ["cx", 1]],
+            "y": [["ay", 1], ["by", 1], ["cy", 1]],
+            "z": [["az", 1], ["bz", 1], ["cz", 1]]
+          }
+        },
+        {
+          "kind": "claim",
+          "genus": 1,
+          "rotation": {
+            "a": [["ax", 0], ["ay", 0], ["az", 0]],
+            "b": [["bx", 0], ["by", 0], ["bz", 0]],
+            "c": [["cx", 0], ["cy", 0], ["cz", 0]],
+            "x": [["ax", 1], ["bx", 1], ["cx", 1]],
+            "y": [["ay", 1], ["by", 1], ["cy", 1]],
+            "z": [["az", 1], ["bz", 1], ["cz", 1]]
+          }
+        }
+      ]
+    }
+  }
+}

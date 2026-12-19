@@ -1,6 +1,6 @@
-# Interoperability record for Python 0.1.0rc1
+# Interoperability record for Python 0.1.0rc2
 
-The public implementation targets reader, writer, validator and lossless round-trip roles for revision 0.1.0-draft.1. For the 74 corpus cases, compare original bytes, schema outcomes and exact reports under the specified modes and profiles. The test suite also checks labeled graph equivalence and module preservation. Querying an unknown optional module is unsupported. Rewriting its payload without changes is possible. Unknown required capabilities block a successful read.
+The public implementation targets reader, writer, validator and lossless round-trip roles for revision 0.1.0-draft.2. For the public corpus cases, compare original bytes, schema outcomes and exact reports under the specified modes and profiles. The test suite also checks labeled graph equivalence and module preservation. Querying an unknown optional module is unsupported. Rewriting its payload without changes is possible. Unknown required capabilities block a successful read.
 
 ## Mapping decisions
 

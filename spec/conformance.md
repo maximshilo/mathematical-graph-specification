@@ -13,7 +13,7 @@ A processor MAY implement additional application checks. Keep those results sepa
 
 ## 10.2 Test procedure
 
-Use the [corpus](../conformance/README.md) for the exact revision under test. Run each case matching the claimed role, mode and capability set with sufficient resources. In the suite, Core has no modules and Standard has precisely the three 0.1 modules. Disable additional capabilities or state deviations. Extensions must be tested separately against their own definitions.
+Use the [corpus](../conformance/README.md) for the exact revision under test. Run each case matching the claimed role, mode and capability set with sufficient resources. In the suite, Core has no modules and Standard has precisely the three original 0.1 modules. Advanced additionally implements chapter 11. Disable additional capabilities or state deviations. Extensions must be tested separately against their own definitions.
 
 1. Start from original bytes. Compare syntax, version selection, schema outcome and applicable reference checks. Reader tests can ignore evaluation results but must observe document status and unsupported capabilities.
 2. For validators, compare the entire report by [data equality](attributes.md). Result array order and exact pointer escaping matter.

@@ -1,6 +1,6 @@
 # MaGraSpec 0.1 — Mathematical Graph Specification
 
-**Document revision 0.1.0-draft.1** · Independent working draft
+**Document revision 0.1.0-draft.2** · Independent working draft
 
 The numbered reading order below defines the draft. The abstract model fixes the meaning of a graph independently of storage. An encoding maps input to that model. A profile states what an implementation understands.
 
@@ -14,6 +14,7 @@ The numbered reading order below defines the draft. The abstract model fixes the
 8. [Constraints](modules/constraints.md), [geometry](modules/geometry.md) and [orders](modules/order.md) define the three standard modules.
 9. [Validation](validation.md) defines checks, precedence and reports.
 10. [Conformance](conformance.md) describes processor roles and tests.
+11. [Advanced](modules/advanced.md) defines opt-in modules and their supplemental schema.
 
 For implementation, keep the [document schema](../schemas/magraspec-0.1.schema.json), [report schema](../schemas/report-0.1.schema.json) and [conformance cases](../conformance/README.md) alongside these chapters.
 

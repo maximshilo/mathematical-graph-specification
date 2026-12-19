@@ -20,7 +20,7 @@ Research snapshot, 2026-12-19. Version numbers identify the editions compared. U
 | [graph6 and sparse6](https://users.cecs.anu.edu.au/~bdm/data/formats) | Compact undirected baselines. Compare on the common graph subset and account separately for lost names and attributes. |
 | [Edge lists](https://networkx.org/documentation/stable/reference/readwrite/edgelist.html) including two-column CSV | Test A–B with isolated C. An endpoint-only export cannot recover C without extra data. |
 | [DIMACS challenges](https://archive.dimacs.rutgers.edu/archive/Challenges/) | Specify the benchmark problem and edition when proposing a conversion. |
-| [Hypergraph Interchange Format](https://github.com/HIF-org/HIF-standard) | Head and tail roles on incidences inform future hyperedges. A group event cannot safely be replaced by independent pairwise events. |
+| [Hypergraph Interchange Format](https://github.com/HIF-org/HIF-standard) | Head and tail roles on incidences inform the proposed hypergraph module. A group event cannot safely be replaced by independent pairwise events. |
 | [Planar code](https://users.cecs.anu.edu.au/~bdm/data/planegraphs.html) | Cyclic neighbor order carries embedding information. A coordinate list has different semantics. |
 
 These cases establish design requirements. They leave open whether another language already satisfies all of them.

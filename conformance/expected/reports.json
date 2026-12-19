@@ -836,5 +836,422 @@
     "document": "valid",
     "requirements": "satisfied",
     "results": []
+  },
+  "multicast": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "multicast-standard": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph",
+        "code": "required-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "missing-head": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "absent-member": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "bad-role": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "cube": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:embedding/data/0",
+        "code": "claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "bipartite-surface": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:embedding/data/0",
+        "code": "claim",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/magraspec:embedding/data/1",
+        "code": "claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "separate-components": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:embedding/data/0",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "broken-rotation": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:embedding/data/0",
+        "code": "claim",
+        "status": "refuted"
+      }
+    ]
+  },
+  "certificates": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/1",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/2",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/3",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/4",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/5",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/6",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/7",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/8",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/9",
+        "code": "claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "certificates-skipped": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/1",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/2",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/3",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/4",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/5",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/6",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/7",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/8",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/9",
+        "code": "claim",
+        "status": "skipped"
+      }
+    ]
+  },
+  "precedence": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "claim",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/1",
+        "code": "claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "wrong-projection": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "transit": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "false-transfer": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:layers/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "trace": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "overlap": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:temporal/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "flow": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:optimization/data/0",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/1",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/2",
+        "code": "claim",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/3",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/4",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/5",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/6",
+        "code": "claim",
+        "status": "refuted"
+      }
+    ]
+  },
+  "negative-capacity": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:optimization/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "implicit": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "petersen": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:families/data/0",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "invalid-step": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:families/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "composed": {
+    "document": "valid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/example.org:note",
+        "code": "optional-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "composed-core": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/example.org:note",
+        "code": "optional-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/magraspec:layers",
+        "code": "required-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/magraspec:structures",
+        "code": "required-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/magraspec:temporal",
+        "code": "required-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "minimal-advanced": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "future-hypergraph": {
+    "document": "valid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph",
+        "code": "optional-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "opaque-to-standard": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph",
+        "code": "required-module",
+        "status": "unsupported"
+      }
+    ]
   }
 }

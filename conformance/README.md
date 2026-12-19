@@ -10,6 +10,8 @@ The corpus is language independent. Read the manifest as JSON. Paths are relativ
 | `fail` | Expect the [document schema](../schemas/magraspec-0.1.schema.json) to reject the parsed value |
 | `pass` | Expect schema acceptance, then check references, applicability and supported mathematics |
 
+For Advanced cases, shape includes both the document schema and [supplement](../schemas/advanced-0.1.schema.json).
+
 Read input bytes directly. Do not reserialize before testing. Some files deliberately contain malformed syntax, duplicate keys or unpaired escapes. Under `valid/` are positive inputs and capability probes, including a future version whose validity cannot be decided by 0.1. Under `invalid/` are cases with an invalid document result. The expected report controls, including when reusing inputs from [examples](../examples/).
 
 ## Minimal runner algorithm

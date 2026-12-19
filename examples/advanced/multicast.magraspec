@@ -1,0 +1,23 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["S", "R"],
+  "edges": [{"id": "send", "from": "S", "to": "R"}],
+  "modules": {
+    "magraspec:hypergraph": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "id": "send",
+          "incidences": [
+            {"vertex": "S", "role": "tail"},
+            {"vertex": "R", "role": "head", "attrs": {"port": 1}},
+            {"vertex": "R", "role": "head", "attrs": {"port": 2}}
+          ]
+        },
+        {"id": "empty", "incidences": []},
+        {"id": "group", "incidences": [{"vertex": "S"}, {"vertex": "R"}]}
+      ]
+    }
+  }
+}

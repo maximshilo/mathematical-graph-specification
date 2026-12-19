@@ -16,6 +16,7 @@ class Resources(BuildHookInterface):
         for resource in [
             "spec/manifest.json",
             "schemas/magraspec-0.1.schema.json",
+            "schemas/advanced-0.1.schema.json",
             "schemas/report-0.1.schema.json",
         ]:
             local = root / prefix / Path(resource).name

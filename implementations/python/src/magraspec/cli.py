@@ -20,8 +20,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--version",
         action="version",
-        version=f"MaGraSpec Python {__version__} | {spec['encoding']} {spec['revision']} | Core, Standard | "
-        + ", ".join(f"{k} {v}" for k, v in spec["modules"].items()),
+        version=f"MaGraSpec Python {__version__} | {spec['encoding']} {spec['revision']} | Core, Standard, Advanced | "
+        + ", ".join(f"{k} {v}" for k, v in (spec["modules"] | spec["advancedModules"]).items()),
     )
     sub = parser.add_subparsers(dest="command", required=True)
     for cmd, desc in {
@@ -32,6 +32,7 @@ def _parser() -> argparse.ArgumentParser:
         "convert": "Convert between MaGraSpec and GraphML",
     }.items():
         p = sub.add_parser(cmd, help=desc, description=desc)
+        p.add_argument("--profile", choices=["Core", "Standard", "Advanced"], default="Standard")
         p.add_argument("input", help="input path or - for stdin")
         p.add_argument("--max-bytes", type=int, default=Limits.max_bytes)
         p.add_argument("--max-depth", type=int, default=Limits.max_depth)
@@ -42,7 +43,6 @@ def _parser() -> argparse.ArgumentParser:
             p.add_argument("-o", "--output", default="-", help="output path or - for stdout")
         if cmd == "validate":
             p.add_argument("--mode", choices=["structural", "full"], default="full")
-            p.add_argument("--profile", choices=["Core", "Standard"], default="Standard")
             p.add_argument("--max-work", type=int, default=Limits.max_work)
         if cmd == "check":
             p.add_argument("--property", required=True, choices=["acyclic", "connected", "regular"])
@@ -115,16 +115,18 @@ def _run(a: argparse.Namespace) -> int:
     if len(data) > limits.max_bytes:
         raise ValueError("input exceeds byte limit")
     if a.command == "normalize":
-        out = normalize(data, limits=limits).encode()
+        out = normalize(data, limits=limits, profile=a.profile).encode()
     elif a.command == "convert":
         from .adapters import from_graphml, to_graphml
 
         if a.to == "magraspec":
             out = dumps(from_graphml(data, limits=limits), limits=limits).encode()
         else:
-            out = to_graphml(loads(data, limits=limits), allow_lossy=a.allow_lossy)
+            out = to_graphml(
+                loads(data, limits=limits, profile=a.profile), allow_lossy=a.allow_lossy
+            )
     else:
-        doc = loads(data, limits=limits)
+        doc = loads(data, limits=limits, profile=a.profile)
         if a.command == "inspect":
             info = _summary(doc)
             if a.report == "json":
