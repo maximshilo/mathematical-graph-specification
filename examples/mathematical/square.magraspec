@@ -1,0 +1,41 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["A", "B", "C", "D"],
+  "edges": [
+    ["A", "B"],
+    ["B", "C"],
+    ["C", "D"],
+    ["D", "A"]
+  ],
+  "modules": {
+    "magraspec:constraints": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "claim",
+          "predicate": "connected",
+          "relation": "default"
+        },
+        {
+          "kind": "require",
+          "predicate": "regular",
+          "degree": 2
+        }
+      ]
+    },
+    "magraspec:geometry": {
+      "version": "0.1",
+      "required": false,
+      "data": {
+        "dimension": 2,
+        "positions": {
+          "A": [0, 0],
+          "B": [1, 0],
+          "C": [1, 1],
+          "D": [0, 1]
+        }
+      }
+    }
+  }
+}

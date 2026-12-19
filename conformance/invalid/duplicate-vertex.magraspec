@@ -1,0 +1,10 @@
+{
+  "magraspec": "0.1",
+  "vertices": [
+    "x",
+    {
+      "id": "x"
+    }
+  ],
+  "edges": []
+}

@@ -10,7 +10,7 @@ In the table, a reference to a module record means the array element within its 
 | --- | --- | --- |
 | 1. Syntax | Invalid encoding, JSON grammar or scalar string | `syntax` at root |
 | 1. Syntax | Duplicate decoded object member | `duplicate-key` at root |
-| 2. Version | Root object with a syntactically valid version string different from 0.1 in `mgs` | `version` at `/mgs`, unsupported |
+| 2. Version | Root object with a syntactically valid version string different from 0.1 in `magraspec` | `version` at `/magraspec`, unsupported |
 | 3. Shape | Any other violation of the document schema, including version shape and numeric bounds | `schema` at root |
 | 4. Identity | Duplicate explicit ID in vertices, relations, then edges | `duplicate-id` at the second declaration, pointing to its `id` member for object forms |
 | 5. Incidence | Bad endpoint or membership, visiting edges in order and checking from, to, then relations in order | `vertex` or `relation` at the offending reference, using pair index for shorthand |

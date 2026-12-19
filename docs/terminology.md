@@ -1,4 +1,4 @@
-# Reading MGS
+# Reading MaGraSpec
 
 | Term | Meaning | Example |
 | --- | --- | --- |

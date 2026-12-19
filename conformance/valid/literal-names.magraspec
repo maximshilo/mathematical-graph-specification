@@ -1,0 +1,17 @@
+{
+  "magraspec": "0.1",
+  "vertices": [
+    "mgs",
+    "mgs:constraints"
+  ],
+  "edges": [
+    [
+      "mgs",
+      "mgs:constraints"
+    ]
+  ],
+  "metadata": {
+    "mgs": "archive.mgs",
+    "mgs:order": "mgs:geometry"
+  }
+}

@@ -2,7 +2,7 @@
 
 ## 5.1 Module contract
 
-X is a map from a namespaced module identifier to a record (version, required, data). The version is an exact string. Only one record per identifier is permitted. The identifier is a namespace, a colon and a local name. Each component begins with a lowercase ASCII letter followed by zero or more lowercase ASCII letters, digits, dots or hyphens. The namespace `mgs` is reserved for this specification. Authors SHOULD use a reversed domain they control for third-party namespaces. Names are opaque, never network locators.
+X is a map from a namespaced module identifier to a record (version, required, data). The version is an exact string. Only one record per identifier is permitted. The identifier is a namespace, a colon and a local name. Each component begins with a lowercase ASCII letter followed by zero or more lowercase ASCII letters, digits, dots or hyphens. The namespace `magraspec` is reserved for this specification. Authors SHOULD use a reversed domain they control for third-party namespaces. Names are opaque, never network locators.
 
 A module specification defines the payload domain, target scopes, additional validity rules, claims, requirements, evidence and any dependencies. Dependencies MUST be declared in the module specification by exact identifier and version and present in the document. The supported dependency graph MUST be acyclic. A required module cannot depend on an optional one. An implementation MUST NOT infer compatible alternatives from similar version strings. The initial standard modules have no dependencies.
 

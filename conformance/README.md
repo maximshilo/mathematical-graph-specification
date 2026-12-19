@@ -1,4 +1,4 @@
-# MGS 0.1 conformance corpus
+# MaGraSpec 0.1 conformance corpus
 
 [Manifest](manifest.json) · [Expected reports](expected/reports.json) · [Test procedure](../spec/conformance.md) · [Validation rules](../spec/validation.md)
 
@@ -7,7 +7,7 @@ The corpus is language independent. Read the manifest as JSON. Paths are relativ
 | Shape | Procedure |
 | --- | --- |
 | `skip` | Stop before schema validation because syntax or version selection already determines the report |
-| `fail` | Expect the [document schema](../schemas/mgs-0.1.schema.json) to reject the parsed value |
+| `fail` | Expect the [document schema](../schemas/magraspec-0.1.schema.json) to reject the parsed value |
 | `pass` | Expect schema acceptance, then check references, applicability and supported mathematics |
 
 Read input bytes directly. Do not reserialize before testing. Some files deliberately contain malformed syntax, duplicate keys or unpaired escapes. Under `valid/` are positive inputs and capability probes, including a future version whose validity cannot be decided by 0.1. Under `invalid/` are cases with an invalid document result. The expected report controls, including when reusing inputs from [examples](../examples/).
@@ -23,7 +23,7 @@ for case in manifest.cases
     compare the output with reports[case.id] by data equality
 ```
 
-The [report schema](../schemas/report-0.1.schema.json) checks shape. The expected reports also test aggregation, paths and array order. In particular, compare [backward](valid/backward.mgs) with [arc-loop](valid/arc-loop.mgs). Both orders fail. Only the latter graph actually has a directed cycle.
+The [report schema](../schemas/report-0.1.schema.json) checks shape. The expected reports also test aggregation, paths and array order. In particular, compare [backward](valid/backward.magraspec) with [arc-loop](valid/arc-loop.magraspec). Both orders fail. Only the latter graph actually has a directed cycle.
 
 ## Coverage guide
 
@@ -39,6 +39,8 @@ The [report schema](../schemas/report-0.1.schema.json) checks shape. The expecte
 | 9–10 | `structural`, `build`, `priority`, `structural-first`, `shape-precedence` test modes and first errors |
 
 ## Model and capability probes
+
+The migration cases exercise [MEP 0002](../proposals/0002-magraspec.md). Reject `legacy-root`, `legacy-module` and `mixed-root` at the shape stage. Preserve the old strings as ordinary user data in `literal-names`.
 
 For each pair in `equivalentGraphs`, reconstruct both inputs and compare labeled graphs. Round-trip supported inputs and check the following observations in addition to reports.
 

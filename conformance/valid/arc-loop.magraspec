@@ -1,0 +1,29 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["A"],
+  "edges": [
+    ["A", "A"]
+  ],
+  "directed": true,
+  "modules": {
+    "magraspec:constraints": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "require",
+          "predicate": "acyclic"
+        }
+      ]
+    },
+    "magraspec:order": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "order": ["A"]
+        }
+      ]
+    }
+  }
+}

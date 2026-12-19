@@ -1,0 +1,33 @@
+{
+  "magraspec": "0.1",
+  "vertices": [
+    {
+      "id": "A",
+      "attrs": {
+        "a": null,
+        "b": 0,
+        "c": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "A",
+      "to": "A",
+      "id": "A",
+      "attrs": {
+        "weight": -2.25
+      }
+    }
+  ],
+  "relations": ["A", "default"],
+  "metadata": {
+    "list": [
+      true,
+      {},
+      [
+        null
+      ]
+    ]
+  }
+}

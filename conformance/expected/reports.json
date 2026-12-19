@@ -14,22 +14,22 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:constraints/data/1",
+        "path": "/modules/magraspec:constraints/data/1",
         "code": "claim",
         "status": "refuted"
       },
       {
-        "path": "/modules/mgs:constraints/data/2",
+        "path": "/modules/magraspec:constraints/data/2",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "verified"
       }
@@ -40,12 +40,12 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "claim",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:constraints/data/1",
+        "path": "/modules/magraspec:constraints/data/1",
         "code": "require",
         "status": "verified"
       }
@@ -56,12 +56,12 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "verified"
       }
@@ -77,22 +77,22 @@
     "requirements": "violated",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "refuted"
       },
       {
-        "path": "/modules/mgs:constraints/data/1",
+        "path": "/modules/magraspec:constraints/data/1",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:constraints/data/2",
+        "path": "/modules/magraspec:constraints/data/2",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "verified"
       }
@@ -103,12 +103,12 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:constraints/data/1",
+        "path": "/modules/magraspec:constraints/data/1",
         "code": "require",
         "status": "verified"
       }
@@ -119,12 +119,12 @@
     "requirements": "violated",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "refuted"
       },
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "refuted"
       }
@@ -135,12 +135,12 @@
     "requirements": "violated",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "refuted"
       },
       {
-        "path": "/modules/mgs:constraints/data/1",
+        "path": "/modules/magraspec:constraints/data/1",
         "code": "require",
         "status": "verified"
       }
@@ -151,7 +151,7 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "verified"
       }
@@ -172,12 +172,12 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:constraints/data/1",
+        "path": "/modules/magraspec:constraints/data/1",
         "code": "claim",
         "status": "refuted"
       }
@@ -198,7 +198,7 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "claim",
         "status": "refuted"
       }
@@ -209,7 +209,7 @@
     "requirements": "violated",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "refuted"
       }
@@ -220,12 +220,12 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "refuted"
       }
@@ -236,12 +236,12 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "refuted"
       }
@@ -252,12 +252,12 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "verified"
       },
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "refuted"
       }
@@ -268,7 +268,7 @@
     "requirements": "satisfied",
     "results": [
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "verified"
       }
@@ -279,12 +279,12 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "skipped"
       },
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "order",
         "status": "skipped"
       }
@@ -295,12 +295,12 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:constraints",
+        "path": "/modules/magraspec:constraints",
         "code": "required-module",
         "status": "unsupported"
       },
       {
-        "path": "/modules/mgs:geometry",
+        "path": "/modules/magraspec:geometry",
         "code": "optional-module",
         "status": "unsupported"
       }
@@ -333,7 +333,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:geometry",
+        "path": "/modules/magraspec:geometry",
         "code": "optional-module",
         "status": "unsupported"
       }
@@ -344,7 +344,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/mgs",
+        "path": "/magraspec",
         "code": "version",
         "status": "unsupported"
       }
@@ -641,7 +641,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0/relation",
+        "path": "/modules/magraspec:constraints/data/0/relation",
         "code": "relation",
         "status": "error"
       }
@@ -652,7 +652,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:geometry/data/positions/~0~1",
+        "path": "/modules/magraspec:geometry/data/positions/~0~1",
         "code": "vertex",
         "status": "error"
       }
@@ -663,7 +663,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:order/data/0/order/0",
+        "path": "/modules/magraspec:order/data/0/order/0",
         "code": "vertex",
         "status": "error"
       }
@@ -674,7 +674,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "domain",
         "status": "error"
       }
@@ -685,7 +685,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "domain",
         "status": "error"
       }
@@ -696,7 +696,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:order/data/0",
+        "path": "/modules/magraspec:order/data/0",
         "code": "domain",
         "status": "error"
       }
@@ -722,7 +722,7 @@
     "requirements": "violated",
     "results": [
       {
-        "path": "/modules/mgs:constraints/data/0",
+        "path": "/modules/magraspec:constraints/data/0",
         "code": "require",
         "status": "refuted"
       },
@@ -782,7 +782,7 @@
     "requirements": "unknown",
     "results": [
       {
-        "path": "/modules/mgs:order/data/0/relation",
+        "path": "/modules/magraspec:order/data/0/relation",
         "code": "relation",
         "status": "error"
       }
@@ -798,5 +798,43 @@
         "status": "error"
       }
     ]
+  },
+  "legacy-root": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "mixed-root": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "legacy-module": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "literal-names": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
   }
 }

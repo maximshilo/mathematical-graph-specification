@@ -1,4 +1,4 @@
-# Mathematical Graph Specification 0.1
+# MaGraSpec 0.1 — Mathematical Graph Specification
 
 **Document revision 0.1.0-draft** · Independent working draft
 
@@ -10,11 +10,11 @@ The numbered reading order below defines the draft. The abstract model fixes the
 4. [Mathematical statements](semantics.md) separates claims, requirements and evidence.
 5. [Extensions](extensions.md) defines capability boundaries.
 6. [Versions and profiles](versioning.md) selects the applicable contract.
-7. [MGS-JSON](encodings/json.md) maps JSON to the model.
+7. [MaGraSpec-JSON](encodings/json.md) maps JSON to the model.
 8. [Constraints](modules/constraints.md), [geometry](modules/geometry.md) and [orders](modules/order.md) define the three standard modules.
 9. [Validation](validation.md) defines checks, precedence and reports.
 10. [Conformance](conformance.md) describes processor roles and tests.
 
-For implementation, keep the [document schema](../schemas/mgs-0.1.schema.json), [report schema](../schemas/report-0.1.schema.json) and [conformance cases](../conformance/README.md) alongside these chapters.
+For implementation, keep the [document schema](../schemas/magraspec-0.1.schema.json), [report schema](../schemas/report-0.1.schema.json) and [conformance cases](../conformance/README.md) alongside these chapters.
 
 The rules and definitions in these chapters are normative. MUST and MUST NOT state obligations and prohibitions. SHOULD indicates a recommendation that can be departed from with understood consequences. MAY permits a choice. Examples, rationale, proposals, background documents and test fixtures are informative. A conflict is a draft defect. Use the normative text for interpretation and report the smallest counterexample via [CONTRIBUTING](../CONTRIBUTING.md).
