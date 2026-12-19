@@ -16,4 +16,4 @@
 | Module | Versioned additional semantics | Coordinate assignments |
 | Profile | A named set of capabilities | A reader supporting only the core |
 
-A failed witness leaves the underlying statement open unless a separate check decides it.
+A failed witness leaves the underlying statement open unless a separate check decides it. The [graph model](../spec/abstract-model.md) gives the formal vocabulary.
