@@ -1,0 +1,14 @@
+{
+  "name": "MaGraSpec",
+  "revision": "0.1.0-draft.1",
+  "wire": "0.1",
+  "encoding": "MaGraSpec-JSON",
+  "schema": "schemas/magraspec-0.1.schema.json",
+  "reportSchema": "schemas/report-0.1.schema.json",
+  "profiles": ["Core", "Standard"],
+  "modules": {
+    "magraspec:constraints": "0.1",
+    "magraspec:geometry": "0.1",
+    "magraspec:order": "0.1"
+  }
+}

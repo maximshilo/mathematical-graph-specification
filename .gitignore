@@ -1,2 +1,12 @@
 /AGENTS.md
 /.mgs-work/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+/artifacts/
