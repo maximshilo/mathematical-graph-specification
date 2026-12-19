@@ -41,6 +41,18 @@
               "data": { "$ref": "#/$defs/embedding" }
             }
           }
+        },
+        "magraspec:structures": {
+          "if": {
+            "properties": {
+              "version": { "const": "0.1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": { "$ref": "#/$defs/structures" }
+            }
+          }
         }
       }
     }
@@ -216,6 +228,181 @@
         },
         "required": ["kind", "rotation", "genus"],
         "additionalProperties": false
+      }
+    },
+    "structures": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "walk" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "vertices": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/id" },
+                "minItems": 1
+              },
+              "edges": { "$ref": "#/$defs/ids" }
+            },
+            "required": ["type", "kind", "vertices", "edges"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "path" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "vertices": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/id" },
+                "minItems": 1
+              },
+              "edges": { "$ref": "#/$defs/ids" }
+            },
+            "required": ["type", "kind", "vertices", "edges"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "cycle" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "vertices": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/id" },
+                "minItems": 1
+              },
+              "edges": { "$ref": "#/$defs/ids" }
+            },
+            "required": ["type", "kind", "vertices", "edges"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "partition" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "blocks": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/id" },
+                  "minItems": 1
+                }
+              }
+            },
+            "required": ["type", "kind", "blocks"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "coloring" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "colors": {
+                "type": "object",
+                "propertyNames": { "$ref": "#/$defs/id" },
+                "additionalProperties": { "$ref": "#/$defs/id" }
+              },
+              "bound": { "$ref": "#/$defs/nat" }
+            },
+            "required": ["type", "kind", "colors", "bound"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "clique" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "vertices": { "$ref": "#/$defs/ids" },
+              "bound": { "$ref": "#/$defs/nat" }
+            },
+            "required": ["type", "kind", "vertices", "bound"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "matching" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "edges": { "$ref": "#/$defs/ids" },
+              "bound": { "$ref": "#/$defs/nat" }
+            },
+            "required": ["type", "kind", "edges", "bound"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "cover" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "vertices": { "$ref": "#/$defs/ids" },
+              "bound": { "$ref": "#/$defs/nat" }
+            },
+            "required": ["type", "kind", "vertices", "bound"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "tree" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "vertices": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/id" },
+                "minItems": 1
+              },
+              "edges": { "$ref": "#/$defs/ids" },
+              "spanning": { "type": "boolean" }
+            },
+            "required": ["type", "kind", "vertices", "edges", "spanning"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "partial-order" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "pairs": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    { "$ref": "#/$defs/id" },
+                    { "$ref": "#/$defs/id" }
+                  ],
+                  "items": false,
+                  "minItems": 2
+                }
+              }
+            },
+            "required": ["type", "kind", "pairs"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": { "const": "diameter" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "value": { "$ref": "#/$defs/nat" }
+            },
+            "required": ["type", "kind", "value"],
+            "additionalProperties": false
+          }
+        ]
       }
     }
   }

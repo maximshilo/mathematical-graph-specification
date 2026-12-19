@@ -19,3 +19,28 @@ Each `magraspec:curves` record names a different existing binary edge and gives 
 A `magraspec:embedding` record proposes a cellular embedding of each connected component on its own closed orientable surface. Ignore edge directions. A dart [edge ID, side] starts at the lesser endpoint for side 0 and the greater for 1, including two distinct sides for a loop. All rotation keys MUST name vertices and all darts MUST reference edges in scope.
 
 Verify as follows. All scoped edges must be named. Require one cyclic dart list per vertex, including empty lists for isolates. Each dart must occur exactly once at its origin. Follow each dart to its opposite, then take the cyclic successor there. Count all permutation orbits as facial walks plus one empty face per isolated vertex. Optional `faces` must list all nonempty orbits, ignoring cyclic start and list order but retaining orientation and multiplicity. Require 2g = 2c − |V| + |E| − F, where c counts components and g is the proposed total genus. Zero verifies a planar witness. No relative nesting or common outer face is specified. A bad rotation refutes that witness alone. See the [cube](../../examples/advanced/cube.magraspec).
+
+## 11.3 Structures and invariants
+
+Each `magraspec:structures` record binds a test to one scope. All listed vertices and color keys MUST exist. Named edges MUST belong to that scope. Verify these exact predicates.
+
+| Type | Verification |
+| --- | --- |
+| walk | One more vertex than edge, with each named edge joining the corresponding consecutive pair in permitted direction. Repetitions allowed. |
+| path | Walk with all vertices distinct. |
+| cycle | Nonempty edge walk closed at its first vertex, with distinct edges and no other repeated vertices. Loops and two parallel edges can witness cycles. |
+| partition | Nonempty blocks cover V exactly once. Empty block list covers empty V. |
+| partial-order | Directed scope only. Distinct ordered pairs form an irreflexive transitive relation on V containing every arc. Incomparability allowed. |
+
+The remaining tests MUST use undirected scopes. [Triangle certificates](../../examples/advanced/certificates.magraspec) demonstrate simultaneous checks.
+
+| Type | Verification |
+| --- | --- |
+| coloring | Total assignment of labels to V, unequal across every edge, using at most bound distinct labels. |
+| clique | At least bound distinct vertices with no repetition and every two adjacent. This gives a lower bound for proper coloring. |
+| matching | At least bound edges with all endpoint occurrences distinct. |
+| cover | At most bound vertices without repetition touching every edge. This bounds matching size from above. |
+| tree | Distinct listed vertices form a nonempty connected tree using exactly the listed edges. If spanning is true require all V. Omitted edges between selected vertices do not matter. |
+| diameter | In a nonempty connected graph the greatest unweighted shortest distance equals value. Otherwise false. |
+
+Bounds are inclusive. To establish an optimum, match a verified lower and upper bound for the **same** projection and quantity. Each result remains independent.

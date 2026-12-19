@@ -51,3 +51,30 @@ def test_faces():
     assert check(doc).requirements == "satisfied"
     doc["modules"]["magraspec:embedding"]["data"][0]["rotation"]["a"].pop()
     assert check(doc).requirements == "violated"
+
+
+def test_certificate_failures():
+    doc = sample("certificates")
+    rows = doc["modules"]["magraspec:structures"]["data"]
+    for row, changes in zip(
+        rows,
+        [
+            {"edges": ["ab", "ca"]},
+            {"vertices": ["a", "b", "a"], "edges": ["ab", "ab"]},
+            {"vertices": ["a", "b", "a"], "edges": ["ab", "ab"]},
+            {"vertices": ["a", "b"], "edges": ["ab"]},
+            {"edges": ["ab", "bc"]},
+            {"vertices": ["b"]},
+            {"blocks": [["a", "b"], ["c", "c"]]},
+            {"bound": 2},
+            {"bound": 4},
+            {"value": 2},
+        ],
+        strict=True,
+    ):
+        row.update(changes)
+    assert [r.status for r in check(doc).results] == ["refuted"] * 10
+    assert check(doc).requirements == "satisfied"
+    rows[3]["spanning"] = False
+    assert check(doc).results[3].status == "verified"
+    assert check(doc, limits=m.Limits(max_work=0)).results[-1].status == "unknown"

@@ -1,0 +1,95 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["a", "b", "c"],
+  "edges": [
+    {
+      "id": "ab",
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "id": "bc",
+      "from": "b",
+      "to": "c"
+    },
+    {
+      "id": "ca",
+      "from": "c",
+      "to": "a"
+    }
+  ],
+  "modules": {
+    "magraspec:structures": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "claim",
+          "type": "walk",
+          "vertices": ["a", "b", "a"],
+          "edges": ["ab", "ab"]
+        },
+        {
+          "kind": "claim",
+          "type": "path",
+          "vertices": ["a", "b", "c"],
+          "edges": ["ab", "bc"]
+        },
+        {
+          "kind": "claim",
+          "type": "cycle",
+          "vertices": ["a", "b", "c", "a"],
+          "edges": ["ab", "bc", "ca"]
+        },
+        {
+          "kind": "claim",
+          "type": "tree",
+          "vertices": ["a", "b", "c"],
+          "edges": ["ab", "bc"],
+          "spanning": true
+        },
+        {
+          "kind": "claim",
+          "type": "matching",
+          "edges": ["bc"],
+          "bound": 1
+        },
+        {
+          "kind": "claim",
+          "type": "cover",
+          "vertices": ["b", "c"],
+          "bound": 2
+        },
+        {
+          "kind": "claim",
+          "type": "partition",
+          "blocks": [
+            ["a", "b"],
+            ["c"]
+          ]
+        },
+        {
+          "kind": "claim",
+          "type": "coloring",
+          "colors": {
+            "a": "red",
+            "b": "gold",
+            "c": "blue"
+          },
+          "bound": 3
+        },
+        {
+          "kind": "claim",
+          "type": "clique",
+          "vertices": ["a", "b", "c"],
+          "bound": 3
+        },
+        {
+          "kind": "claim",
+          "type": "diameter",
+          "value": 1
+        }
+      ]
+    }
+  }
+}

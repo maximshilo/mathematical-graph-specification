@@ -934,5 +934,144 @@
         "status": "refuted"
       }
     ]
+  },
+  "certificates": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/1",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/2",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/3",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/4",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/5",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/6",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/7",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/8",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/9",
+        "code": "claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "certificates-skipped": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/1",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/2",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/3",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/4",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/5",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/6",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/7",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/8",
+        "code": "claim",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/9",
+        "code": "claim",
+        "status": "skipped"
+      }
+    ]
+  },
+  "precedence": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "claim",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/magraspec:structures/data/1",
+        "code": "claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "wrong-projection": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:structures/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
   }
 }

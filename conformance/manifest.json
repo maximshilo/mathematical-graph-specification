@@ -663,6 +663,38 @@
       "mode": "full",
       "shape": "pass",
       "rule": "11.2"
+    },
+    {
+      "id": "certificates",
+      "input": "../examples/advanced/certificates.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.3"
+    },
+    {
+      "id": "certificates-skipped",
+      "input": "../examples/advanced/certificates.magraspec",
+      "profile": "Advanced",
+      "mode": "structural",
+      "shape": "pass",
+      "rule": "11.3"
+    },
+    {
+      "id": "precedence",
+      "input": "../examples/advanced/precedence.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.3"
+    },
+    {
+      "id": "wrong-projection",
+      "input": "invalid/wrong-projection.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.3"
     }
   ],
   "equivalentGraphs": [
