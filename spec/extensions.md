@@ -8,6 +8,8 @@ A module specification defines the payload domain, target scopes, additional val
 
 A module can add conditions about the core. It MUST NOT redefine identity, change incidence, silently override another module or invalidate a core-only interpretation of the same graph. Conflicting requirements are evaluated independently. Modules whose rules require overriding core semantics are incompatible and cannot be advertised as supported.
 
+For 0.1, a third-party module claiming compatibility with the standard report MUST define its mapping to the existing result codes, paths, order and aggregation rules. Additional diagnostics belong outside that report. If its rules cannot be expressed within this contract, a validator MUST treat it as unsupported in the standard profile.
+
 ## 5.2 Capability and preservation
 
 A processor supports a module version only if it understands its payload and validation rules. For an unsupported or unrecognized version it MUST preserve the envelope and data as opaque values on a lossless round trip. Skipping an optional module permits use of the supported subset. Missing support for a required module prevents declaring full document validity. Neither case licenses an inference about unexamined requirements. Known malformed payloads remain errors as specified by the encoding.

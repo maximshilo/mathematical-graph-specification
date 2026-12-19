@@ -6,7 +6,9 @@ All sets in a particular graph are finite. Let **Id** be the domain of nonempty 
 
 Write a graph as
 
-$$G=(V,E,R,\iota,\mu,A).$$
+$$
+G=(V,E,R,\iota,\mu,A).
+$$
 
 | Symbol | Type and interpretation |
 | --- | --- |
@@ -23,7 +25,9 @@ Naming maps are intrinsic parts of the named object sets. Targets form the disjo
 
 A document D consists of G, a metadata map M and a module map X. A module entry contains a version, a required flag and a payload. The recognized portions of X supply logical collections of claims P, constraints C, structures S and witnesses W. Thus the expanded view is
 
-$$D=(G,P,C,S,W,M,X).$$
+$$
+D=(G,P,C,S,W,M,X).
+$$
 
 The four collections are interpretations of payloads, never additional copies to reconcile. Without modules they are empty. A structure used as evidence can occur in both S and W. Repeated statements retain their individual locations. Each statement has an interpretation over a particular projection of G. Evaluating it cannot alter G.
 

@@ -1,0 +1,17 @@
+{
+  "mgs": "0.1",
+  "vertices": ["A", "B"],
+  "edges": [],
+  "modules": {
+    "mgs:geometry": {
+      "version": "0.1",
+      "required": false,
+      "data": {
+        "dimension": 3,
+        "positions": {
+          "B": [1, 2, 3]
+        }
+      }
+    }
+  }
+}

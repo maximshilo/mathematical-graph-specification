@@ -2,13 +2,13 @@
 
 An open, extensible specification for the representation, exchange and validation of mathematical graph structures.
 
-**0.1.0-draft · Working draft for review**
+**0.1.0-draft · Working draft for review** · [Read the specification](spec/README.md) · [Browse examples](examples/) · [MGS Schema](schemas/mgs-0.1.schema.json)
 
 Can a build run in the proposed order? Does every station have exactly two links? MGS lets a graph travel with the question, the proposed answer and evidence that another program can check. It is designed for researchers exchanging instances, developers building graph tools and teachers sharing small, inspectable examples.
 
 ## Start with a triangle
 
-Save this illustrative MGS-JSON example as `triangle.mgs`. Each pair is one undirected edge.
+Save this MGS-JSON example as `triangle.mgs`. Each pair is one undirected edge.
 
 ```json
 {
@@ -18,7 +18,7 @@ Save this illustrative MGS-JSON example as `triangle.mgs`. Each pair is one undi
 }
 ```
 
-Now add a requirement that each vertex has degree two. Insert this member alongside `edges`, separating the members with a comma.
+Now require each vertex to have degree two. Merge the following object into the triangle at the top level, keeping the original three fields.
 
 ```json
 {
@@ -31,10 +31,13 @@ Now add a requirement that each vertex has degree two. Insert this member alongs
 }
 ```
 
-The triangle meets the requirement. Delete the last edge and the document still describes a graph, but two vertices have degree one. A validator can report precisely which requirement failed.
+The triangle meets the requirement. Delete the last edge and the document still describes a graph, but two vertices have degree one. A validator can report precisely which requirement failed. See the [complete square example](examples/mathematical/square.mgs) and [expected reports](conformance/README.md).
 
-## Explore the proposal
+## Explore the draft
 
+- [Mixed network](examples/networks/mixed.mgs) illustrates parallel links, multiple relations and an edge shared by two relations.
+- [Build order](examples/advanced/build.mgs) supplies a certificate for directed acyclicity. [Walk through the results](docs/build-order.md) before and after reversing the order.
+- [Validation](spec/validation.md) separates document validity, requirements and evidence. JSON Schema checks shape. Graph-aware checks resolve references and evaluate mathematics.
 - [Design principles](docs/design-principles.md), [terminology](docs/terminology.md), [motivation](docs/motivation.md) and [related work](docs/related-work.md) explain the design.
 - [Use cases](docs/use-cases.md), [feature catalogue](docs/feature-catalogue.md) and [roadmap](ROADMAP.md) distinguish draft capabilities from longer-term goals.
 

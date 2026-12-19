@@ -1,0 +1,19 @@
+{
+  "mgs": "0.1",
+  "vertices": [
+    "A",
+    "B"
+  ],
+  "edges": [
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "modules": {
+    "org.example:x": {
+      "data": {},
+      "version": "0.1"
+    }
+  }
+}

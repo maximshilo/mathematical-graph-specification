@@ -1,0 +1,27 @@
+{
+  "mgs": "0.1",
+  "vertices": ["A", "B"],
+  "edges": [
+    ["A", "B"]
+  ],
+  "relations": ["none"],
+  "modules": {
+    "mgs:constraints": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "require",
+          "predicate": "regular",
+          "degree": 0,
+          "relation": "none"
+        },
+        {
+          "kind": "claim",
+          "predicate": "connected",
+          "relation": "none"
+        }
+      ]
+    }
+  }
+}

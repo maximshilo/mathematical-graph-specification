@@ -1,0 +1,64 @@
+{
+  "mgs": "0.1",
+  "vertices": ["A", "B", "C"],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "id": "f",
+      "relations": ["physical", "monitored"]
+    },
+    {
+      "from": "A",
+      "to": "B",
+      "id": "g",
+      "relations": ["physical"]
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "directed": true
+    }
+  ],
+  "relations": [
+    "physical",
+    {
+      "id": "monitored",
+      "attrs": {
+        "purpose": "audit"
+      }
+    }
+  ],
+  "modules": {
+    "mgs:constraints": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "require",
+          "predicate": "connected"
+        },
+        {
+          "kind": "claim",
+          "predicate": "connected",
+          "relation": "physical"
+        },
+        {
+          "kind": "require",
+          "predicate": "acyclic",
+          "relation": "default"
+        }
+      ]
+    },
+    "mgs:order": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "relation": "default",
+          "order": ["A", "B", "C"]
+        }
+      ]
+    }
+  }
+}

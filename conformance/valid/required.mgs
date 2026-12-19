@@ -1,0 +1,17 @@
+{
+  "mgs": "0.1",
+  "vertices": [],
+  "edges": [],
+  "modules": {
+    "org.example:note": {
+      "version": "0.1",
+      "required": true,
+      "data": {
+        "future": [
+          null,
+          "ok"
+        ]
+      }
+    }
+  }
+}

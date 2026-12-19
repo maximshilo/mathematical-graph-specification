@@ -1,0 +1,22 @@
+{
+  "mgs": "0.1",
+  "vertices": ["A", "B", "C"],
+  "edges": [
+    ["A", "B"],
+    ["B", "C"]
+  ],
+  "directed": false,
+  "modules": {
+    "mgs:constraints": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "require",
+          "predicate": "regular",
+          "degree": 2
+        }
+      ]
+    }
+  }
+}

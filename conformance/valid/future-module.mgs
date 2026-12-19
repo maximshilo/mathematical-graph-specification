@@ -1,0 +1,12 @@
+{
+  "mgs": "0.1",
+  "vertices": [],
+  "edges": [],
+  "modules": {
+    "mgs:geometry": {
+      "version": "2.0",
+      "required": false,
+      "data": "v2"
+    }
+  }
+}

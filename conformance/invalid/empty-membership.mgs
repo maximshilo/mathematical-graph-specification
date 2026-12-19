@@ -1,0 +1,11 @@
+{
+  "mgs": "0.1",
+  "vertices": ["A", "B"],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "relations": []
+    }
+  ]
+}
