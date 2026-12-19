@@ -1,0 +1,114 @@
+"""Build twice, audit artifacts and exercise each in an isolated environment."""
+
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+from tempfile import TemporaryDirectory
+import tomllib
+import venv
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+PKG = ROOT / "implementations/python"
+VERSION = tomllib.loads((PKG / "pyproject.toml").read_text(encoding="utf-8"))[
+    "project"
+]["version"]
+
+
+def run(*cmd: object, cwd: Path = PKG) -> None:
+    subprocess.run([str(x) for x in cmd], cwd=cwd, check=True)
+
+
+def build(out: Path, isolated: bool) -> list[Path]:
+    args = [] if isolated else ["--no-isolation"]
+    run(sys.executable, "-m", "build", *args, "--outdir", out)
+    return [
+        out / f"magraspec-{VERSION}{suffix}"
+        for suffix in ("-py3-none-any.whl", ".tar.gz")
+    ]
+
+
+def audit(files: list[Path]) -> None:
+    wheel, source = files
+    run(sys.executable, "-m", "twine", "check", "--strict", *files)
+    resources = [ROOT / "spec/manifest.json", *list((ROOT / "schemas").glob("*.json"))]
+    with ZipFile(wheel) as z, tarfile.open(source) as tar:
+        prefix = f"magraspec-{VERSION}/"
+        for p in resources:
+            path = "magraspec/resources/" + p.name
+            item = tar.extractfile(prefix + "src/" + path)
+            assert item is not None and item.read() == z.read(path) == p.read_bytes(), (
+                path
+            )
+        assert (
+            z.read(f"magraspec-{VERSION}.dist-info/licenses/LICENSE")
+            == (ROOT / "LICENSES/Apache-2.0.txt").read_bytes()
+        )
+        for name in z.namelist() + tar.getnames():
+            assert all(
+                x not in name for x in (".mgs-work", "AGENTS.md", "__pycache__", ".pyc")
+            ), name
+
+
+def smoke(artifact: Path, directory: Path) -> None:
+    venv.create(directory, with_pip=True)
+    bin = directory / ("Scripts" if os.name == "nt" else "bin")
+    py = bin / "python"
+    run(py, "-m", "pip", "install", artifact, cwd=directory)
+    run(py, "-m", "pip", "check", cwd=directory)
+    run(bin / "magraspec", "--version", cwd=directory)
+    run(
+        py,
+        "-I",
+        "-m",
+        "magraspec",
+        "validate",
+        ROOT / "examples/advanced/build.magraspec",
+        "--report",
+        "json",
+        cwd=directory,
+    )
+    run(
+        py,
+        "-I",
+        "-c",
+        f"import magraspec as m; assert m.__version__=={VERSION!r}; assert m.loads(m.dumps(m.Graph())).graph==m.Graph()",
+        cwd=directory,
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tag")
+    parser.add_argument(
+        "--no-isolation", action="store_true", help="build using the installed backend"
+    )
+    opts = parser.parse_args()
+    if opts.tag and opts.tag != "python/v" + VERSION:
+        raise SystemExit("unexpected Python tag")
+    out = ROOT / "artifacts/python"
+    out.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        first = build(root / "one", not opts.no_isolation)
+        second = build(root / "two", not opts.no_isolation)
+        audit(first)
+        for a, b in zip(first, second, strict=True):
+            if a.read_bytes() != b.read_bytes():
+                raise ValueError(f"non-reproducible artifact {a.name}")
+            smoke(a, root / a.name.replace(".", "_"))
+        for p in first:
+            (out / p.name).write_bytes(p.read_bytes())
+            print(hashlib.sha256(p.read_bytes()).hexdigest(), p.name)
+        if {p.name for p in out.iterdir()} != {p.name for p in first}:
+            raise ValueError(
+                f"unexpected artifacts in {out}, move older builds elsewhere"
+            )
+
+
+if __name__ == "__main__":
+    main()
