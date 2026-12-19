@@ -23,9 +23,21 @@ def run(*cmd: object, cwd: Path = PKG) -> None:
     subprocess.run([str(x) for x in cmd], cwd=cwd, check=True)
 
 
+def normalize_wheel(wheel: Path) -> None:
+    """Use the same ZIP host convention for Hatch's POSIX modes on every OS."""
+    normalized = wheel.with_suffix(".tmp")
+    with ZipFile(wheel) as source, ZipFile(normalized, "w") as target:
+        for entry in source.infolist():
+            payload = source.read(entry)
+            entry.create_system = 3
+            target.writestr(entry, payload)
+    normalized.replace(wheel)
+
+
 def build(out: Path, isolated: bool) -> list[Path]:
     args = [] if isolated else ["--no-isolation"]
     run(sys.executable, "-m", "build", *args, "--outdir", out)
+    normalize_wheel(out / f"magraspec-{VERSION}-py3-none-any.whl")
     return [
         out / f"magraspec-{VERSION}{suffix}"
         for suffix in ("-py3-none-any.whl", ".tar.gz")

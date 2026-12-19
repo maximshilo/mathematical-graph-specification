@@ -23,7 +23,7 @@ python tools/spec_release.py --tag spec/v0.1.0-draft.1
 python tools/python_release.py --tag python/v0.1.0rc1
 ```
 
-These commands do not publish. The specification builder selects public files from Git's tracked paths using working-tree bytes. Its ZIP entries have fixed timestamps, modes and order. The Python builder runs twice with a pinned backend, verifies package metadata, license and resource bytes, and tests both artifacts outside the checkout. Compare the outputs in `artifacts/spec/` and `artifacts/python/` with the matching CI jobs. CI artifacts are previews tied to a commit. Tag workflows rebuild and verify the tagged revision.
+These commands do not publish. The specification builder selects public files from Git's tracked paths using working-tree bytes. Its ZIP entries have fixed timestamps, modes and order. The Python builder runs twice with a pinned backend, normalizes the wheel's ZIP host identifiers, verifies package metadata, license and resource bytes, and tests both artifacts outside the checkout. Compare the outputs in `artifacts/spec/` and `artifacts/python/` with the matching CI jobs. CI artifacts are previews tied to a commit. Tag workflows rebuild and verify the tagged revision.
 
 ## One-time publisher setup
 
