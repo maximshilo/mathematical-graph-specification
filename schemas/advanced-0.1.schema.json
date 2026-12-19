@@ -53,6 +53,18 @@
               "data": { "$ref": "#/$defs/structures" }
             }
           }
+        },
+        "magraspec:layers": {
+          "if": {
+            "properties": {
+              "version": { "const": "0.1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": { "$ref": "#/$defs/layers" }
+            }
+          }
         }
       }
     }
@@ -403,6 +415,48 @@
             "additionalProperties": false
           }
         ]
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "layers": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/id" }
+          },
+          "occurrences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "layer": { "$ref": "#/$defs/id" },
+                "entity": { "$ref": "#/$defs/id" },
+                "vertex": { "$ref": "#/$defs/id" }
+              },
+              "required": ["layer", "entity", "vertex"],
+              "additionalProperties": false
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "edge": { "$ref": "#/$defs/id" },
+                "fromLayer": { "$ref": "#/$defs/id" },
+                "toLayer": { "$ref": "#/$defs/id" },
+                "type": { "enum": ["intra", "inter", "transfer"] }
+              },
+              "required": ["edge", "fromLayer", "toLayer", "type"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["id", "layers", "occurrences", "links"],
+        "additionalProperties": false
       }
     }
   }

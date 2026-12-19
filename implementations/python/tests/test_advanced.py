@@ -78,3 +78,14 @@ def test_certificate_failures():
     rows[3]["spanning"] = False
     assert check(doc).results[3].status == "verified"
     assert check(doc, limits=m.Limits(max_work=0)).results[-1].status == "unknown"
+
+
+def test_layer_views():
+    from magraspec.networks import layer_edges
+
+    doc = sample("transit")
+    view = doc["modules"]["magraspec:layers"]["data"][0]
+    assert layer_edges(view, "rail") == {"change", "ride"}
+    assert layer_edges(view, "bus") == {"change", "drive"}
+    view["links"].append(view["links"][1])
+    assert check(doc).results[0].code == "domain"

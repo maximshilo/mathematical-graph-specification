@@ -695,6 +695,22 @@
       "mode": "full",
       "shape": "pass",
       "rule": "11.3"
+    },
+    {
+      "id": "transit",
+      "input": "../examples/advanced/transit.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.4"
+    },
+    {
+      "id": "false-transfer",
+      "input": "invalid/false-transfer.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.4"
     }
   ],
   "equivalentGraphs": [

@@ -1073,5 +1073,21 @@
         "status": "error"
       }
     ]
+  },
+  "transit": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "false-transfer": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:layers/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
   }
 }

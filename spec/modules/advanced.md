@@ -44,3 +44,9 @@ The remaining tests MUST use undirected scopes. [Triangle certificates](../../ex
 | diameter | In a nonempty connected graph the greatest unweighted shortest distance equals value. Otherwise false. |
 
 Bounds are inclusive. To establish an optimum, match a verified lower and upper bound for the **same** projection and quantity. Each result remains independent.
+
+## 11.4 Multilayer views
+
+Each `magraspec:layers` record names a distinct independent view. The declared layer names MUST be unique. Entities are local identifiers introduced by occurrences. Within one layer occurrences MUST establish a partial one-to-one correspondence between existing vertices and entities. Across layers vertices and entities may recur. A link binds a named edge to occurrences of its endpoints, in tail/head order for arcs or ascending vertex ID for links. Use fromLayer for the first endpoint and toLayer for the second. Both occurrences MUST exist. The triple (edge, fromLayer, toLayer) MUST be unique within a view, ignoring layer order for undirected loops.
+
+An intra link MUST stay within one layer. Inter and transfer MUST cross layers. A transfer additionally MUST preserve entity identity. A named edge can participate in several layers without increasing core degree. A view need not cover the whole graph. [Transit](../../examples/advanced/transit.magraspec) models rail and bus stops as separate vertices of one hub.

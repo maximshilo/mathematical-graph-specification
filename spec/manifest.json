@@ -20,6 +20,7 @@
     "magraspec:hypergraph": "0.1",
     "magraspec:curves": "0.1",
     "magraspec:embedding": "0.1",
-    "magraspec:structures": "0.1"
+    "magraspec:structures": "0.1",
+    "magraspec:layers": "0.1"
   }
 }
