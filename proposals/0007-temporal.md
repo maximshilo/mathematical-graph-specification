@@ -1,6 +1,6 @@
 # MEP 0007 — Discrete time and snapshots
 
-**Status** In review for draft 2
+**Status** Accepted for 0.1.0-draft.2
 
 Duplicating whole graphs loses event multiplicity and makes static links expensive. Pure event logs require reconstruction rules for missing history. Explicit intervals and instantaneous events give a linear snapshot scan and support a silent edge. At the boundary 5 the line is inactive and the packet is present once despite two observations. Keep time independent from layer selection, then intersect their edge sets.
 

@@ -2,7 +2,7 @@
 
 Start with the [Advanced profile](../spec/modules/advanced.md). Review [proposals 0003–0011](../proposals/README.md) independently. The [base schema](../schemas/magraspec-0.1.schema.json), [report schema](../schemas/report-0.1.schema.json), wire identifier and default Standard checks are unchanged. Advanced uses an [additional schema](../schemas/advanced-0.1.schema.json). Select the profile explicitly when exchanging validation results.
 
-Install from this branch using Python 3.11 or newer. The published Python 0.1.0rc1 implements draft 1.
+Use Python 3.11 or newer. Install `magraspec==0.1.0rc2` from PyPI for draft 2, or run the full checks from the repository root as follows.
 
 ```sh
 python -m pip install "./implementations/python[all,dev]"

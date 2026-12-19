@@ -1,6 +1,6 @@
 # MEP 0010 — Experimental record encodings
 
-**Status** In review as experiments only. Keep MaGraSpec-JSON as the sole normative encoding for draft 2.
+**Status** Accepted as experiments only. Keep MaGraSpec-JSON as the sole normative encoding for draft 2.
 
 The [prototype](../implementations/python/src/magraspec/experimental.py) tests short manual input and incremental record access. Use explicit format selection. Both encodings map to wire 0.1 with empty vertices and edges initially and the normal undirected default. Put direction overrides on edges. Omit absent optional fields. Each input must end immediately after a terminator. Truncation is an error even after a complete edge. Vertex and edge records append to the corresponding array. Use each singleton tag at most once.
 

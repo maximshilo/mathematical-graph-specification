@@ -37,7 +37,7 @@ The triangle meets the requirement. Delete the last edge and the document still 
 
 ## Review draft 2
 
-The [review guide](docs/advanced-review.md) walks through the opt-in [Advanced profile](spec/modules/advanced.md), from multicast and temporal networks to embeddings, flow certificates and bounded generators. Use the branch checkout for these features. The published Python candidate below targets draft 1.
+The [review guide](docs/advanced-review.md) walks through the opt-in [Advanced profile](spec/modules/advanced.md), from multicast and temporal networks to embeddings, flow certificates and bounded generators. Use `--profile Advanced` with Python 0.1.0rc2 to validate these documents.
 
 ## Explore the draft
 
@@ -49,10 +49,10 @@ The [review guide](docs/advanced-review.md) walks through the opt-in [Advanced p
 
 ## Try the reference implementation
 
-With Python 3.11 or newer, install the [release candidate](https://pypi.org/project/magraspec/0.1.0rc1/) and validate the triangle you saved above.
+With Python 3.11 or newer, install the [release candidate](https://pypi.org/project/magraspec/0.1.0rc2/) and validate the triangle you saved above.
 
 ```sh
-python -m pip install magraspec==0.1.0rc1
+python -m pip install magraspec==0.1.0rc2
 magraspec validate triangle.magraspec --report json
 ```
 

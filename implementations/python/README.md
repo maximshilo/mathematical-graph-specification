@@ -1,19 +1,17 @@
 # MaGraSpec Python
 
-The development version **0.1.0rc2** implements the [Mathematical Graph Specification](https://github.com/maximshilo/mathematical-graph-specification) **0.1.0-draft.2**, wire version **0.1**. It reads, writes and validates MaGraSpec-JSON using bundled schemas. It supports Core, Standard (default) and the opt-in Advanced profile. The draft and Python API may change.
+MaGraSpec Python **0.1.0rc2** implements the [Mathematical Graph Specification](https://github.com/maximshilo/mathematical-graph-specification) **0.1.0-draft.2**, wire version **0.1**. It reads, writes and validates MaGraSpec-JSON using bundled schemas. It supports Core, Standard (default) and the opt-in Advanced profile. The draft and Python API may change.
 
-## Install the published draft 1 release candidate
-
-For draft 2 features use the checkout instructions below.
+## Install the draft 2 release candidate
 
 Use Python 3.11 or newer in a fresh virtual environment.
 
 ```sh
-python -m pip install magraspec==0.1.0rc1
+python -m pip install magraspec==0.1.0rc2
 magraspec --version
 ```
 
-For both optional adapters, install `"magraspec[all]==0.1.0rc1"`. Run the draft 2 SDK examples with the development package installed.
+For both optional adapters, install `"magraspec[all]==0.1.0rc2"`.
 
 ## Install from a checkout
 

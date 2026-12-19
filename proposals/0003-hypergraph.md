@@ -1,6 +1,6 @@
 # MEP 0003 — Attributed hyperedges
 
-**Status** In review for draft 2
+**Status** Accepted for 0.1.0-draft.2
 
 A multicast may carry two deliveries to the same process via distinct ports. A set of nodes loses a delivery. Replacing a broadcast with pairwise edges changes connectivity and degree for earlier consumers. [Chapter 11](../spec/modules/advanced.md) instead keeps a separate occurrence collection over shared vertex and relation names. Storage and a full degree scan scale with hyperedges, memberships and occurrences. Use required envelopes when ignoring a broadcast would be unsafe. Older Core and Standard readers report unsupported capability. No hypergraph predicates are inferred from binary predicates.
 

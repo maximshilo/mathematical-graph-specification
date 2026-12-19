@@ -1,8 +1,8 @@
 # Feature catalogue and draft 2 scope review
 
-Core remains a finite binary graph. Standard adds constraints, positions and topological orders. The optional [Advanced profile](../spec/modules/advanced.md) adds the modules under review here. This is a draft scope decision. See [proposals](../proposals/README.md) for status.
+Core remains a finite binary graph. Standard adds constraints, positions and topological orders. The optional [Advanced profile](../spec/modules/advanced.md) adds the modules listed here. This is a draft scope decision. See [proposals](../proposals/README.md) for status.
 
-| Area | Included for review | Deferred and why |
+| Area | Included in draft 2 | Deferred and why |
 | --- | --- | --- |
 | Generalized graphs | Hyperedge occurrences with roles, attributes and relations | Nested graphs and hyperedge-specific predicates need projection and identity rules |
 | Geometry | Cubic Béziers, polylines, rotations, faces and orientable genus witnesses | Nonorientable surfaces need twist data. Geometric crossing and nesting tests require a precision model |

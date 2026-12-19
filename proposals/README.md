@@ -3,7 +3,7 @@
 - [0001 — Recording design decisions](0001-process.md)
 - [0002 — Adopt MaGraSpec](0002-magraspec.md)
 
-## Draft 2 · In review
+## Draft 2 · Accepted for draft development
 
 - [0003 — Attributed hyperedges](0003-hypergraph.md)
 - [0004 — Curves and orientable embeddings](0004-embeddings.md)
