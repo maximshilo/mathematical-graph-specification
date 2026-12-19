@@ -1105,5 +1105,57 @@
         "status": "error"
       }
     ]
+  },
+  "flow": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/magraspec:optimization/data/0",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/1",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/2",
+        "code": "claim",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/3",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/4",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/5",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/magraspec:optimization/data/6",
+        "code": "claim",
+        "status": "refuted"
+      }
+    ]
+  },
+  "negative-capacity": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:optimization/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
   }
 }

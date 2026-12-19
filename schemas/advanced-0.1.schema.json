@@ -77,6 +77,18 @@
               "data": { "$ref": "#/$defs/temporal" }
             }
           }
+        },
+        "magraspec:optimization": {
+          "if": {
+            "properties": {
+              "version": { "const": "0.1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": { "$ref": "#/$defs/optimization" }
+            }
+          }
         }
       }
     }
@@ -517,6 +529,106 @@
         },
         "required": ["id", "unit", "origin", "schedules"],
         "additionalProperties": false
+      }
+    },
+    "optimization": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "test": { "const": "balance" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "source": { "$ref": "#/$defs/id" },
+              "sink": { "$ref": "#/$defs/id" },
+              "value": { "$ref": "#/$defs/nat" },
+              "flow": {
+                "type": "object",
+                "propertyNames": { "$ref": "#/$defs/id" },
+                "additionalProperties": { "type": "integer" }
+              }
+            },
+            "required": ["test", "kind", "source", "sink", "value", "flow"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "test": { "const": "feasible" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "source": { "$ref": "#/$defs/id" },
+              "sink": { "$ref": "#/$defs/id" },
+              "value": { "$ref": "#/$defs/nat" },
+              "flow": {
+                "type": "object",
+                "propertyNames": { "$ref": "#/$defs/id" },
+                "additionalProperties": { "type": "integer" }
+              }
+            },
+            "required": ["test", "kind", "source", "sink", "value", "flow"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "test": { "const": "cut" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "source": { "$ref": "#/$defs/id" },
+              "sink": { "$ref": "#/$defs/id" },
+              "value": { "$ref": "#/$defs/nat" },
+              "side": { "$ref": "#/$defs/ids" }
+            },
+            "required": ["test", "kind", "source", "sink", "value", "side"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "test": { "const": "maximum" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "source": { "$ref": "#/$defs/id" },
+              "sink": { "$ref": "#/$defs/id" },
+              "value": { "$ref": "#/$defs/nat" },
+              "flow": {
+                "type": "object",
+                "propertyNames": { "$ref": "#/$defs/id" },
+                "additionalProperties": { "type": "integer" }
+              },
+              "side": { "$ref": "#/$defs/ids" }
+            },
+            "required": ["test", "kind", "source", "sink", "value", "flow", "side"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "test": { "const": "minimum-cost" },
+              "relation": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["claim", "require"] },
+              "source": { "$ref": "#/$defs/id" },
+              "sink": { "$ref": "#/$defs/id" },
+              "value": { "$ref": "#/$defs/nat" },
+              "flow": {
+                "type": "object",
+                "propertyNames": { "$ref": "#/$defs/id" },
+                "additionalProperties": { "type": "integer" }
+              },
+              "prices": {
+                "type": "object",
+                "propertyNames": { "$ref": "#/$defs/id" },
+                "additionalProperties": { "type": "integer" }
+              },
+              "total": { "type": "integer" }
+            },
+            "required": ["test", "kind", "source", "sink", "value", "flow", "prices", "total"],
+            "additionalProperties": false
+          }
+        ]
       }
     }
   }

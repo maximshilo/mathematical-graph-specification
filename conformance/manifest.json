@@ -727,6 +727,22 @@
       "mode": "full",
       "shape": "pass",
       "rule": "11.5"
+    },
+    {
+      "id": "flow",
+      "input": "../examples/advanced/flow.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.6"
+    },
+    {
+      "id": "negative-capacity",
+      "input": "invalid/negative-capacity.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.6"
     }
   ],
   "equivalentGraphs": [

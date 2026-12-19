@@ -113,3 +113,18 @@ def test_snapshot():
     assert snapshot(doc.graph, t, -1).edge_count == 1
     t["schedules"][1]["events"].reverse()
     assert m.validate(doc, profile="Advanced").document == "invalid"
+
+
+def test_flow_balance_is_not_feasibility():
+    doc = sample("flow")
+    rows = doc["modules"]["magraspec:optimization"]["data"]
+    for row in rows[:2]:
+        row.update(value=4, flow={"in": 4, "out": 4})
+    r = check(doc)
+    assert r.results[0].status == "verified" and r.requirements == "violated"
+    rows[0]["flow"]["in"] = 3
+    assert check(doc).results[0].status == "refuted"
+    rows[5]["prices"].pop("a")
+    assert check(doc).results[5].status == "refuted"
+    rows[5]["flow"]["ghost"] = 1
+    assert check(doc).document == "invalid"

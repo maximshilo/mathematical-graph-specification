@@ -56,3 +56,15 @@ An intra link MUST stay within one layer. Inter and transfer MUST cross layers. 
 Every `magraspec:temporal` record defines a uniquely named timeline. Each timestamp is a signed integer offset from the record's opaque origin in the stated unit. The unit tick is application defined. Never infer cross-timeline alignment. A named edge MUST exist and occur in at most one schedule per timeline. Each interval [a,b) MUST have a < b. Intervals MUST be ordered and disjoint. Events MUST be in nondecreasing time order. Equal timestamps preserve array order and multiplicity. Event attributes describe observations without overriding edge attributes.
 
 A snapshot at t keeps all vertices, relations and unscheduled edges. Keep a scheduled edge once if any interval contains t or any event has time t. Empty schedules disable their edge. Retain attributes and identity. The result is a binary graph. No modules or validation results are carried forward. The [communication trace](../../examples/advanced/trace.magraspec) has two simultaneous packet observations.
+
+## 11.6 Flow and cut witnesses
+
+A `magraspec:optimization` record selects distinct existing source and sink vertices. Every scoped edge MUST be a named arc with a nonnegative integer capacity attribute. For minimum-cost also require an integer cost per scoped arc. All submitted edge, price and side keys or names MUST resolve in scope. Use exact integer sums and products even when intermediate values exceed the wire bound.
+
+- **balance** checks net outflow equal to value at source, its negative at sink and zero elsewhere. Unlisted edges have flow zero. Capacity compliance is a separate condition.
+- **feasible** also checks 0 ≤ flow ≤ capacity on every edge.
+- **cut** checks that side contains the source, excludes the sink and has no duplicates. Sum capacities of arcs leaving side and compare with value.
+- **maximum** requires feasible and cut for the same value. The cut then proves no feasible flow has larger value.
+- **minimum-cost** minimizes the sum of flow times cost at fixed value. Verify feasibility, reported total, and one price per vertex. For each arc u to v put r = cost + price(u) − price(v). Require r ≥ 0 if flow is below capacity, and r ≤ 0 if flow is positive. Both conditions apply to interior flows.
+
+These checks certify the submitted primal and dual data. Failed prices or cuts alone do not establish suboptimality. See [two units versus four](../../examples/advanced/flow.magraspec).
