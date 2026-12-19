@@ -1,0 +1,18 @@
+{
+  "mgs": "0.1",
+  "vertices": [
+    {
+      "id": "B"
+    },
+    "A"
+  ],
+  "edges": [
+    {
+      "from": "B",
+      "to": "A",
+      "directed": false,
+      "relations": ["default"]
+    }
+  ],
+  "directed": true
+}

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MGS 0.1 validation report",
+  "type": "object",
+  "properties": {
+    "document": {
+      "enum": [
+        "valid",
+        "invalid",
+        "unsupported",
+        "unknown"
+      ]
+    },
+    "requirements": {
+      "enum": [
+        "satisfied",
+        "violated",
+        "unknown"
+      ]
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?:/(?:[^~/]|~[01])*)*(?![\\s\\S])"
+              },
+              "code": {
+                "enum": [
+                  "syntax",
+                  "duplicate-key",
+                  "schema",
+                  "duplicate-id",
+                  "vertex",
+                  "relation",
+                  "dependency",
+                  "domain",
+                  "failure"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "error"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "code",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?:/(?:[^~/]|~[01])*)*(?![\\s\\S])"
+              },
+              "code": {
+                "enum": [
+                  "version",
+                  "optional-module",
+                  "required-module"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "unsupported"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "code",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?:/(?:[^~/]|~[01])*)*(?![\\s\\S])"
+              },
+              "code": {
+                "enum": [
+                  "limit"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "code",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?:/(?:[^~/]|~[01])*)*(?![\\s\\S])"
+              },
+              "code": {
+                "enum": [
+                  "claim",
+                  "require",
+                  "order"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "verified",
+                  "refuted",
+                  "unknown",
+                  "skipped",
+                  "error"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "code",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "document",
+    "requirements",
+    "results"
+  ],
+  "additionalProperties": false
+}

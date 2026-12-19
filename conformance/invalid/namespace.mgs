@@ -1,0 +1,12 @@
+{
+  "mgs": "0.1",
+  "vertices": [],
+  "edges": [],
+  "modules": {
+    "bad": {
+      "version": "0.1",
+      "required": true,
+      "data": false
+    }
+  }
+}

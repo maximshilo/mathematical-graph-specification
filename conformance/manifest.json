@@ -1,0 +1,570 @@
+{
+  "cases": [
+    {
+      "id": "triangle",
+      "input": "../examples/basic/triangle.mgs",
+      "rule": "7.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "weighted",
+      "input": "../examples/basic/weighted.mgs",
+      "rule": "3.2",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "mixed",
+      "input": "../examples/networks/mixed.mgs",
+      "rule": "2.5",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "square",
+      "input": "../examples/mathematical/square.mgs",
+      "rule": "8.2",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "build",
+      "input": "../examples/advanced/build.mgs",
+      "rule": "8.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "empty",
+      "input": "valid/empty.mgs",
+      "rule": "1.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "empty-checks",
+      "input": "valid/empty-checks.mgs",
+      "rule": "8.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "loop",
+      "input": "valid/loop.mgs",
+      "rule": "2.2",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "arc-loop",
+      "input": "valid/arc-loop.mgs",
+      "rule": "8.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "opposite",
+      "input": "valid/opposite.mgs",
+      "rule": "8.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "parallel",
+      "input": "valid/parallel.mgs",
+      "rule": "2.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "shorthand",
+      "input": "valid/shorthand.mgs",
+      "rule": "7.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "expanded",
+      "input": "valid/expanded.mgs",
+      "rule": "7.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "unused-relation",
+      "input": "valid/unused-relation.mgs",
+      "rule": "2.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "null-zero",
+      "input": "valid/null-zero.mgs",
+      "rule": "3.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "partial-position",
+      "input": "valid/partial-position.mgs",
+      "rule": "8.2",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "false-claim",
+      "input": "valid/false-claim.mgs",
+      "rule": "4.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "failed-requirement",
+      "input": "valid/failed-requirement.mgs",
+      "rule": "4.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "backward",
+      "input": "valid/backward.mgs",
+      "rule": "8.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "repeat",
+      "input": "valid/repeat.mgs",
+      "rule": "8.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "omit",
+      "input": "valid/omit.mgs",
+      "rule": "8.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "standalone",
+      "input": "valid/standalone.mgs",
+      "rule": "8.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "structural",
+      "input": "../examples/advanced/build.mgs",
+      "rule": "9.2",
+      "profile": "Standard",
+      "mode": "structural",
+      "shape": "pass"
+    },
+    {
+      "id": "core",
+      "input": "../examples/mathematical/square.mgs",
+      "rule": "6",
+      "profile": "Core",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "optional",
+      "input": "valid/optional.mgs",
+      "rule": "5.2",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "required",
+      "input": "valid/required.mgs",
+      "rule": "5.2",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "future-module",
+      "input": "valid/future-module.mgs",
+      "rule": "6",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "future-wire",
+      "input": "valid/future-wire.mgs",
+      "rule": "6",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "skip"
+    },
+    {
+      "id": "syntax",
+      "input": "invalid/syntax.mgs",
+      "rule": "7.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "skip"
+    },
+    {
+      "id": "duplicate-key",
+      "input": "invalid/duplicate-key.mgs",
+      "rule": "7.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "skip"
+    },
+    {
+      "id": "surrogate",
+      "input": "invalid/surrogate.mgs",
+      "rule": "7.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "skip"
+    },
+    {
+      "id": "version-type",
+      "input": "invalid/version-type.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "missing-edges",
+      "input": "invalid/missing-edges.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "extra",
+      "input": "invalid/extra.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "hyperedge",
+      "input": "invalid/hyperedge.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "empty-id",
+      "input": "invalid/empty-id.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "nested-attrs",
+      "input": "invalid/nested-attrs.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "weight",
+      "input": "invalid/weight.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "number",
+      "input": "invalid/number.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "repeat-membership",
+      "input": "invalid/repeat-membership.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "empty-membership",
+      "input": "invalid/empty-membership.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "namespace",
+      "input": "invalid/namespace.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "module-version",
+      "input": "invalid/module-version.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "degree",
+      "input": "invalid/degree.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "missing-degree",
+      "input": "invalid/missing-degree.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "extra-degree",
+      "input": "invalid/extra-degree.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "coordinates",
+      "input": "invalid/coordinates.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "order-shape",
+      "input": "invalid/order-shape.mgs",
+      "rule": "7",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "duplicate-vertex",
+      "input": "invalid/duplicate-vertex.mgs",
+      "rule": "2.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "duplicate-edge",
+      "input": "invalid/duplicate-edge.mgs",
+      "rule": "2.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "duplicate-relation",
+      "input": "invalid/duplicate-relation.mgs",
+      "rule": "2.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "endpoint",
+      "input": "invalid/endpoint.mgs",
+      "rule": "2.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "object-endpoint",
+      "input": "invalid/object-endpoint.mgs",
+      "rule": "2.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "membership",
+      "input": "invalid/membership.mgs",
+      "rule": "2.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "scope",
+      "input": "invalid/scope.mgs",
+      "rule": "2.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "position",
+      "input": "invalid/position.mgs",
+      "rule": "8.2",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "order-vertex",
+      "input": "invalid/order-vertex.mgs",
+      "rule": "8.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "directed-regular",
+      "input": "invalid/directed-regular.mgs",
+      "rule": "8.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "undirected-acyclic",
+      "input": "invalid/undirected-acyclic.mgs",
+      "rule": "8.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "undirected-order",
+      "input": "invalid/undirected-order.mgs",
+      "rule": "8.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "bounded",
+      "input": "valid/bounded.mgs",
+      "rule": "3.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "distinct-decimals",
+      "input": "valid/distinct-decimals.mgs",
+      "rule": "3.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "unicode-ids",
+      "input": "valid/unicode-ids.mgs",
+      "rule": "1.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "unsupported-and-violated",
+      "input": "valid/unsupported-and-violated.mgs",
+      "rule": "9.2",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "priority",
+      "input": "invalid/priority.mgs",
+      "rule": "9.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "bad-envelope",
+      "input": "invalid/bad-envelope.mgs",
+      "rule": "7.4",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "core-shape",
+      "input": "invalid/core-shape.mgs",
+      "rule": "7.4",
+      "profile": "Core",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "shape-precedence",
+      "input": "invalid/shape-precedence.mgs",
+      "rule": "9.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "order-scope",
+      "input": "invalid/order-scope.mgs",
+      "rule": "8.3",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "structural-first",
+      "input": "invalid/structural-first.mgs",
+      "rule": "9.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    }
+  ],
+  "equivalentGraphs": [
+    [
+      "shorthand",
+      "expanded"
+    ]
+  ]
+}

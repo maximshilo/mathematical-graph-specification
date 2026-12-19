@@ -1,0 +1,4 @@
+# Preserve the publishers' license files, including final blank lines.
+LICENSES/*.txt -text whitespace=-blank-at-eof
+*.mgs -text
+*.json text eol=lf

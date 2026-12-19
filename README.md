@@ -1,1 +1,48 @@
-# mathematical-graph-specification
+# Mathematical Graph Specification (MGS)
+
+An open, extensible specification for the representation, exchange and validation of mathematical graph structures.
+
+**0.1.0-draft · Working draft for review** · [Read the specification](spec/README.md) · [Browse examples](examples/) · [MGS Schema](schemas/mgs-0.1.schema.json)
+
+Can a build run in the proposed order? Does every station have exactly two links? MGS lets a graph travel with the question, the proposed answer and evidence that another program can check. It is designed for researchers exchanging instances, developers building graph tools and teachers sharing small, inspectable examples.
+
+## Start with a triangle
+
+Save this MGS-JSON example as `triangle.mgs`. Each pair is one undirected edge.
+
+```json
+{
+  "mgs": "0.1",
+  "vertices": ["A", "B", "C"],
+  "edges": [["A", "B"], ["B", "C"], ["C", "A"]]
+}
+```
+
+Now require each vertex to have degree two. Merge the following object into the triangle at the top level, keeping the original three fields.
+
+```json
+{
+  "modules": {
+    "mgs:constraints": {
+      "version": "0.1", "required": true,
+      "data": [{"kind": "require", "predicate": "regular", "degree": 2}]
+    }
+  }
+}
+```
+
+The triangle meets the requirement. Delete the last edge and the document still describes a graph, but two vertices have degree one. A validator can report precisely which requirement failed. See the [complete square example](examples/mathematical/square.mgs) and [expected reports](conformance/README.md).
+
+## Explore the draft
+
+- [Mixed network](examples/networks/mixed.mgs) illustrates parallel links, multiple relations and an edge shared by two relations.
+- [Build order](examples/advanced/build.mgs) supplies a certificate for directed acyclicity. [Walk through the results](docs/build-order.md) before and after reversing the order.
+- [Validation](spec/validation.md) separates document validity, requirements and evidence. JSON Schema checks shape. Graph-aware checks resolve references and evaluate mathematics.
+- [Design principles](docs/design-principles.md), [terminology](docs/terminology.md), [motivation](docs/motivation.md) and [related work](docs/related-work.md) explain the design.
+- [Use cases](docs/use-cases.md), [feature catalogue](docs/feature-catalogue.md) and [roadmap](ROADMAP.md) distinguish draft capabilities from longer-term goals.
+
+This is an independent proposal. A reference validator and CLI are planned. No stable release or compatibility guarantee exists. For review, start with [how to contribute](CONTRIBUTING.md) or [open an issue](https://github.com/maximshilo/mathematical-graph-specification/issues/new/choose) with a graph that exposes an ambiguity.
+
+## Reuse
+
+[CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers prose and proposals, [Apache 2.0](LICENSES/Apache-2.0.txt) covers schemas, software and conformance materials, and [CC0 1.0](LICENSES/CC0-1.0.txt) covers example graph documents. See [LICENSE](LICENSE) for excerpts, attribution and exact boundaries.

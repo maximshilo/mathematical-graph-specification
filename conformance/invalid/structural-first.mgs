@@ -1,0 +1,31 @@
+{
+  "mgs": "0.1",
+  "vertices": [
+    "A",
+    "B"
+  ],
+  "edges": [
+    [
+      "A",
+      "C"
+    ]
+  ],
+  "modules": {
+    "mgs:constraints": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "require",
+          "predicate": "regular",
+          "degree": 2
+        }
+      ]
+    },
+    "org.example:missing": {
+      "version": "0.1",
+      "required": true,
+      "data": true
+    }
+  }
+}

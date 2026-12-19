@@ -1,0 +1,802 @@
+{
+  "triangle": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "weighted": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "mixed": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:constraints/data/1",
+        "code": "claim",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/mgs:constraints/data/2",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "verified"
+      }
+    ]
+  },
+  "square": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "claim",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:constraints/data/1",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "build": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "verified"
+      }
+    ]
+  },
+  "empty": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "empty-checks": {
+    "document": "valid",
+    "requirements": "violated",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/mgs:constraints/data/1",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:constraints/data/2",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "verified"
+      }
+    ]
+  },
+  "loop": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:constraints/data/1",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "arc-loop": {
+    "document": "valid",
+    "requirements": "violated",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "refuted"
+      }
+    ]
+  },
+  "opposite": {
+    "document": "valid",
+    "requirements": "violated",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/mgs:constraints/data/1",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "parallel": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "verified"
+      }
+    ]
+  },
+  "shorthand": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "expanded": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "unused-relation": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:constraints/data/1",
+        "code": "claim",
+        "status": "refuted"
+      }
+    ]
+  },
+  "null-zero": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "partial-position": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "false-claim": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "claim",
+        "status": "refuted"
+      }
+    ]
+  },
+  "failed-requirement": {
+    "document": "valid",
+    "requirements": "violated",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "refuted"
+      }
+    ]
+  },
+  "backward": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "refuted"
+      }
+    ]
+  },
+  "repeat": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "refuted"
+      }
+    ]
+  },
+  "omit": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "verified"
+      },
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "refuted"
+      }
+    ]
+  },
+  "standalone": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": [
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "verified"
+      }
+    ]
+  },
+  "structural": {
+    "document": "valid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "skipped"
+      },
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "order",
+        "status": "skipped"
+      }
+    ]
+  },
+  "core": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints",
+        "code": "required-module",
+        "status": "unsupported"
+      },
+      {
+        "path": "/modules/mgs:geometry",
+        "code": "optional-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "optional": {
+    "document": "valid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/org.example:note",
+        "code": "optional-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "required": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/org.example:note",
+        "code": "required-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "future-module": {
+    "document": "valid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:geometry",
+        "code": "optional-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "future-wire": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/mgs",
+        "code": "version",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "syntax": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "syntax",
+        "status": "error"
+      }
+    ]
+  },
+  "duplicate-key": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "duplicate-key",
+        "status": "error"
+      }
+    ]
+  },
+  "surrogate": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "syntax",
+        "status": "error"
+      }
+    ]
+  },
+  "version-type": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "missing-edges": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "extra": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "hyperedge": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "empty-id": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "nested-attrs": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "weight": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "number": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "repeat-membership": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "empty-membership": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "namespace": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "module-version": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "degree": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "missing-degree": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "extra-degree": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "coordinates": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "order-shape": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "duplicate-vertex": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/vertices/1/id",
+        "code": "duplicate-id",
+        "status": "error"
+      }
+    ]
+  },
+  "duplicate-edge": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/edges/1/id",
+        "code": "duplicate-id",
+        "status": "error"
+      }
+    ]
+  },
+  "duplicate-relation": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/relations/1",
+        "code": "duplicate-id",
+        "status": "error"
+      }
+    ]
+  },
+  "endpoint": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/edges/0/1",
+        "code": "vertex",
+        "status": "error"
+      }
+    ]
+  },
+  "object-endpoint": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/edges/0/from",
+        "code": "vertex",
+        "status": "error"
+      }
+    ]
+  },
+  "membership": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/edges/0/relations/0",
+        "code": "relation",
+        "status": "error"
+      }
+    ]
+  },
+  "scope": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0/relation",
+        "code": "relation",
+        "status": "error"
+      }
+    ]
+  },
+  "position": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:geometry/data/positions/~0~1",
+        "code": "vertex",
+        "status": "error"
+      }
+    ]
+  },
+  "order-vertex": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:order/data/0/order/0",
+        "code": "vertex",
+        "status": "error"
+      }
+    ]
+  },
+  "directed-regular": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "undirected-acyclic": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "undirected-order": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:order/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "bounded": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "distinct-decimals": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "unicode-ids": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "unsupported-and-violated": {
+    "document": "unsupported",
+    "requirements": "violated",
+    "results": [
+      {
+        "path": "/modules/mgs:constraints/data/0",
+        "code": "require",
+        "status": "refuted"
+      },
+      {
+        "path": "/modules/org.example:missing",
+        "code": "required-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "priority": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/vertices/1",
+        "code": "duplicate-id",
+        "status": "error"
+      }
+    ]
+  },
+  "bad-envelope": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "core-shape": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "shape-precedence": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
+  },
+  "order-scope": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/mgs:order/data/0/relation",
+        "code": "relation",
+        "status": "error"
+      }
+    ]
+  },
+  "structural-first": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/edges/0/1",
+        "code": "vertex",
+        "status": "error"
+      }
+    ]
+  }
+}
