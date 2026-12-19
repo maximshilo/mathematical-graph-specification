@@ -836,5 +836,54 @@
     "document": "valid",
     "requirements": "satisfied",
     "results": []
+  },
+  "multicast": {
+    "document": "valid",
+    "requirements": "satisfied",
+    "results": []
+  },
+  "multicast-standard": {
+    "document": "unsupported",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph",
+        "code": "required-module",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "missing-head": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "absent-member": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "/modules/magraspec:hypergraph/data/0",
+        "code": "domain",
+        "status": "error"
+      }
+    ]
+  },
+  "bad-role": {
+    "document": "invalid",
+    "requirements": "unknown",
+    "results": [
+      {
+        "path": "",
+        "code": "schema",
+        "status": "error"
+      }
+    ]
   }
 }

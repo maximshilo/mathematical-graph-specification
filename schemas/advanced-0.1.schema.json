@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MaGraSpec Advanced 0.1 supplement (apply after the base document schema)",
+  "type": "object",
+  "properties": {
+    "modules": {
+      "type": "object",
+      "properties": {
+        "magraspec:hypergraph": {
+          "if": {
+            "properties": {
+              "version": { "const": "0.1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": { "$ref": "#/$defs/hypergraph" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ids": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" }
+    },
+    "nat": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "attrs": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+    },
+    "incidence": {
+      "type": "object",
+      "properties": {
+        "vertex": { "$ref": "#/$defs/id" },
+        "role": { "enum": ["end", "head", "tail"] },
+        "attrs": { "$ref": "#/$defs/attrs" }
+      },
+      "required": ["vertex"],
+      "additionalProperties": false
+    },
+    "hypergraph": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "incidences": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/incidence" }
+          },
+          "relations": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/id" },
+            "minItems": 1
+          },
+          "attrs": { "$ref": "#/$defs/attrs" }
+        },
+        "required": ["id", "incidences"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

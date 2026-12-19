@@ -591,6 +591,46 @@
       "profile": "Standard",
       "mode": "full",
       "shape": "pass"
+    },
+    {
+      "id": "multicast",
+      "input": "../examples/advanced/multicast.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.1"
+    },
+    {
+      "id": "multicast-standard",
+      "input": "../examples/advanced/multicast.magraspec",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.1"
+    },
+    {
+      "id": "missing-head",
+      "input": "invalid/missing-head.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.1"
+    },
+    {
+      "id": "absent-member",
+      "input": "invalid/absent-member.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "pass",
+      "rule": "11.1"
+    },
+    {
+      "id": "bad-role",
+      "input": "invalid/bad-role.magraspec",
+      "profile": "Advanced",
+      "mode": "full",
+      "shape": "fail",
+      "rule": "11.1"
     }
   ],
   "equivalentGraphs": [

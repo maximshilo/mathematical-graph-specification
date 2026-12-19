@@ -45,14 +45,14 @@ def resource(name: str) -> dict:
 
 
 @lru_cache
-def _schema() -> Any:
+def _schema(name: str = "magraspec-0.1.schema.json") -> Any:
     # JSON Schema's integer includes integral decimals such as 2.0.
     checker = Draft202012Validator.TYPE_CHECKER.redefine(
         "integer",
         lambda _, x: type(x) is int or isinstance(x, Decimal) and x == x.to_integral_value(),
     )
     cls = validators.extend(Draft202012Validator, type_checker=checker)
-    return cls(resource("magraspec-0.1.schema.json"))
+    return cls(resource(name))
 
 
 def _scan(text: str, limits: Limits) -> None:
@@ -77,7 +77,7 @@ def _scan(text: str, limits: Limits) -> None:
             depth -= 1
 
 
-def decode(raw: bytes | str, limits: Limits) -> dict:
+def decode(raw: bytes | str, limits: Limits, *, advanced: bool = False) -> dict:
     if len(raw) > limits.max_bytes:
         raise LimitExceeded
     duplicate = False
@@ -142,7 +142,9 @@ def decode(raw: bytes | str, limits: Limits) -> dict:
             stack.extend(v)
         elif isinstance(v, dict):
             stack.extend(v.values())
-    if not _schema().is_valid(d):
+    if not _schema().is_valid(d) or (
+        advanced and not _schema("advanced-0.1.schema.json").is_valid(d)
+    ):
         raise Invalid("schema")
     return d
 

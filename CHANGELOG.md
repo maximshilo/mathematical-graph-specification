@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.0-draft.2 · Unreleased
+
+- Propose the opt-in Advanced profile with attributed hyperedges ([MEP 0003](proposals/0003-hypergraph.md)).
+
 ## 0.1.0-draft.1 · 2026-12-19
 
 - Prepared the first numbered specification preview with a machine-readable manifest and independently downloadable schema, example and conformance bundles. Python tools follow a separate release cycle.

@@ -2,7 +2,7 @@
 
 The project name is **MaGraSpec**, short for Mathematical Graph Specification. Use **MaGraSpec-JSON** for the encoding and lowercase ASCII `magraspec` for its machine-readable identifiers. The root version member is `magraspec`. The standard module namespace is `magraspec:` including the separator.
 
-This specification revision is **0.1.0-draft.1**. Files use the wire identifier `"0.1"`. These identifiers serve different purposes. The wire identifier selects a family of encodings. To reproduce work against this moving draft, record the repository revision alongside the file. Draft revisions can change interpretation without changing that identifier. No stable compatibility commitment exists.
+This specification revision is **0.1.0-draft.2**. Files use the wire identifier `"0.1"`. These identifiers serve different purposes. The wire identifier selects a family of encodings. To reproduce work against this moving draft, record the repository revision alongside the file. Draft revisions can change interpretation without changing that identifier. No stable compatibility commitment exists.
 
 MaGraSpec-JSON uses the filename suffix `.magraspec`. A reader MUST select the encoding explicitly or by an agreed convention and check the version in the input. A suffix alone is insufficient. No content type is registered by this specification.
 
@@ -14,6 +14,7 @@ A version identifier consists of two nonnegative decimal integers separated by a
 | --- | --- |
 | Core | Core, MaGraSpec-JSON, the entire 0.1 shape schema, module envelopes and reporting of unsupported capabilities |
 | Standard | Core plus all three standard module versions below, including mathematical verification |
+| Advanced | Standard plus all exact 0.1 versions in [chapter 11](modules/advanced.md), including its supplemental schema |
 
 A Core processor MAY also name supported modules individually. A Standard processor may additionally support third-party modules. A conformance claim MUST identify the draft revision, role, profile, extra capabilities and limits. For reproducible comparisons the suite uses exact capability sets.
 

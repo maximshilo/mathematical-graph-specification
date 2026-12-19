@@ -33,7 +33,7 @@ def test_case(name):
     c = CASES[name]
     data = (CORPUS / c["input"]).read_bytes()
     try:
-        decode(data, m.Limits())
+        decode(data, m.Limits(), advanced=c["profile"] == "Advanced")
         shape = "pass"
     except m.Invalid as err:
         shape = "fail" if err.code == "schema" else "skip"
