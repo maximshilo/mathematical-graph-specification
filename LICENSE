@@ -1,0 +1,39 @@
+Mathematical Graph Specification (MGS) — licensing by component
+
+The following terms apply to original contributions to this repository.
+Apply the first matching rule. These are separate scopes, not a choice
+among licenses for the same material.
+
+1. Third-party materials, including the license texts themselves, retain
+   their original terms and notices. A specific file notice identifying
+   different terms takes precedence for that material.
+
+2. Everything in conformance/, schemas/ and implementations/, including
+   fixtures and accompanying documentation there, is licensed under the
+   Apache License, Version 2.0 (Apache-2.0). This also covers standalone
+   software, build and repository configuration, workflow files, and
+   executable code snippets or schema extracts in documentation.
+   See LICENSES/Apache-2.0.txt.
+
+3. Graph documents in examples/ and illustrative MGS graph documents or
+   graph fragments embedded in prose outside rule 2 are dedicated under
+   CC0 1.0 Universal (CC0-1.0). See LICENSES/CC0-1.0.txt.
+
+4. Remaining original material, including specification text, proposals,
+   documentation, templates and this scope description, is licensed under
+   Creative Commons Attribution 4.0 International (CC-BY-4.0).
+   See LICENSES/CC-BY-4.0.txt.
+
+Excerpts retain the terms of their source. Keep applicable notices and
+respect each component's terms when combining material.
+
+Suggested credit for prose
+Mathematical Graph Specification (MGS), MGS contributors
+https://github.com/maximshilo/mathematical-graph-specification
+https://creativecommons.org/licenses/by/4.0/
+Identify the version used and indicate any changes. Retain any supplied
+attributions and notices as required by the license.
+
+These terms cover repository material. Independently written programs
+can implement the specification under their own terms. This project
+makes no assurance of patent clearance for an implementation.
