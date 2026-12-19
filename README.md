@@ -1,4 +1,13 @@
+<img src="docs/assets/logo.svg" alt="" width="96">
+
 # MaGraSpec — Mathematical Graph Specification
+
+[![Specification checks](https://github.com/maximshilo/mathematical-graph-specification/actions/workflows/specification-ci.yml/badge.svg?branch=main)](https://github.com/maximshilo/mathematical-graph-specification/actions/workflows/specification-ci.yml)
+[![Python checks](https://github.com/maximshilo/mathematical-graph-specification/actions/workflows/python-ci.yml/badge.svg?branch=main)](https://github.com/maximshilo/mathematical-graph-specification/actions/workflows/python-ci.yml)
+[![Specification release](https://img.shields.io/github/v/tag/maximshilo/mathematical-graph-specification?filter=spec%2F*&label=release)](https://github.com/maximshilo/mathematical-graph-specification/releases)
+[![PyPI version](https://img.shields.io/pypi/v/magraspec?label=PyPI)](https://pypi.org/project/magraspec/)
+[![Python 3.11 or newer](https://img.shields.io/badge/python-%E2%89%A53.11-blue)](implementations/python/README.md)
+[![Licenses: CC BY 4.0, Apache 2.0 and CC0](https://img.shields.io/badge/license-CC%20BY%204.0%20%7C%20Apache%202.0%20%7C%20CC0-lightgrey)](LICENSE)
 
 An open, extensible specification for the representation, exchange and validation of mathematical graph structures.
 

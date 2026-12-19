@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="MaGraSpec logo">
+<rect width="256" height="256" rx="48" fill="#14213d"/>
+<line x1="60" y1="62" x2="196" y2="62" stroke="#56678f" stroke-width="9" stroke-linecap="round"/>
+<line x1="52" y1="196" x2="128" y2="144" stroke="#56678f" stroke-width="9" stroke-linecap="round"/>
+<line x1="128" y1="144" x2="204" y2="196" stroke="#56678f" stroke-width="9" stroke-linecap="round"/>
+<line x1="52" y1="196" x2="60" y2="62" stroke="#2dd4bf" stroke-width="15" stroke-linecap="round"/>
+<line x1="60" y1="62" x2="128" y2="144" stroke="#2dd4bf" stroke-width="15" stroke-linecap="round"/>
+<line x1="128" y1="144" x2="196" y2="62" stroke="#2dd4bf" stroke-width="15" stroke-linecap="round"/>
+<line x1="196" y1="62" x2="204" y2="196" stroke="#2dd4bf" stroke-width="15" stroke-linecap="round"/>
+<circle cx="52" cy="196" r="18" fill="#ffffff"/>
+<circle cx="60" cy="62" r="18" fill="#ffffff"/>
+<circle cx="128" cy="144" r="18" fill="#ffffff"/>
+<circle cx="196" cy="62" r="18" fill="#ffffff"/>
+<circle cx="204" cy="196" r="18" fill="#ffffff"/>
+</svg>
