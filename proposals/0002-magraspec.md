@@ -1,6 +1,6 @@
 # MEP 0002 — Adopt MaGraSpec
 
-**Status** In review for 0.1.0-draft
+**Status** Accepted for 0.1.0-draft.1
 
 The formal title remains Mathematical Graph Specification. **MaGraSpec** combines the first syllables of **Ma**thematical **Gra**ph **Spec**ification. The original short name collides with existing software, including a [Python package and command](https://github.com/mr-illu-minati/mgs-cli/blob/main/pyproject.toml). Using one stem lets readers recognize the same project in documentation, files and tooling.
 

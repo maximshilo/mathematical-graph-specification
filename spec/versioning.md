@@ -2,7 +2,7 @@
 
 The project name is **MaGraSpec**, short for Mathematical Graph Specification. Use **MaGraSpec-JSON** for the encoding and lowercase ASCII `magraspec` for its machine-readable identifiers. The root version member is `magraspec`. The standard module namespace is `magraspec:` including the separator.
 
-This specification revision is **0.1.0-draft**. Files use the wire identifier `"0.1"`. These identifiers serve different purposes. The wire identifier selects a family of encodings. To reproduce work against this moving draft, record the repository revision alongside the file. Draft revisions can change interpretation without changing that identifier. No stable compatibility commitment exists.
+This specification revision is **0.1.0-draft.1**. Files use the wire identifier `"0.1"`. These identifiers serve different purposes. The wire identifier selects a family of encodings. To reproduce work against this moving draft, record the repository revision alongside the file. Draft revisions can change interpretation without changing that identifier. No stable compatibility commitment exists.
 
 MaGraSpec-JSON uses the filename suffix `.magraspec`. A reader MUST select the encoding explicitly or by an agreed convention and check the version in the input. A suffix alone is insufficient. No content type is registered by this specification.
 

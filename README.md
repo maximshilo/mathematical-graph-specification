@@ -2,7 +2,7 @@
 
 An open, extensible specification for the representation, exchange and validation of mathematical graph structures.
 
-**0.1.0-draft · Working draft for review** · [Read the specification](spec/README.md) · [Browse examples](examples/) · [MaGraSpec Schema](schemas/magraspec-0.1.schema.json)
+**0.1.0-draft.1 · Working draft for review** · [Read the specification](spec/README.md) · [Browse examples](examples/) · [MaGraSpec Schema](schemas/magraspec-0.1.schema.json)
 
 Using an earlier `.mgs` file? Follow the [migration guide](proposals/0002-magraspec.md#converting-an-earlier-draft) before validating it.
 

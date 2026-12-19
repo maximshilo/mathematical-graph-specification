@@ -1,6 +1,6 @@
 # Changes
 
-## 0.1.0-draft · Unreleased
+## 0.1.0-draft.1 · Unreleased
 
 - Adopted MaGraSpec as the project name. Earlier draft files need a new version key, module namespace and suffix. See [MEP 0002](proposals/0002-magraspec.md).
 - Established project goals, use cases, component licensing and the MaGraSpec Enhancement Proposal process.

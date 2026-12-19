@@ -1,6 +1,6 @@
 # MaGraSpec 0.1 — Mathematical Graph Specification
 
-**Document revision 0.1.0-draft** · Independent working draft
+**Document revision 0.1.0-draft.1** · Independent working draft
 
 The numbered reading order below defines the draft. The abstract model fixes the meaning of a graph independently of storage. An encoding maps input to that model. A profile states what an implementation understands.
 
