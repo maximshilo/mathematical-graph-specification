@@ -1,0 +1,17 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["A", "B"],
+  "edges": [],
+  "modules": {
+    "magraspec:geometry": {
+      "version": "0.1",
+      "required": false,
+      "data": {
+        "dimension": 2,
+        "positions": {
+          "A": [1, 2, 3]
+        }
+      }
+    }
+  }
+}

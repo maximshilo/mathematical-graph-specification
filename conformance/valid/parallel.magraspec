@@ -1,0 +1,22 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["A", "B"],
+  "edges": [
+    ["A", "B"],
+    ["A", "B"]
+  ],
+  "directed": false,
+  "modules": {
+    "magraspec:constraints": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "kind": "require",
+          "predicate": "regular",
+          "degree": 2
+        }
+      ]
+    }
+  }
+}

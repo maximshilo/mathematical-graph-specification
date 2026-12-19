@@ -2,7 +2,7 @@
   "cases": [
     {
       "id": "triangle",
-      "input": "../examples/basic/triangle.mgs",
+      "input": "../examples/basic/triangle.magraspec",
       "rule": "7.3",
       "profile": "Standard",
       "mode": "full",
@@ -10,7 +10,7 @@
     },
     {
       "id": "weighted",
-      "input": "../examples/basic/weighted.mgs",
+      "input": "../examples/basic/weighted.magraspec",
       "rule": "3.2",
       "profile": "Standard",
       "mode": "full",
@@ -18,7 +18,7 @@
     },
     {
       "id": "mixed",
-      "input": "../examples/networks/mixed.mgs",
+      "input": "../examples/networks/mixed.magraspec",
       "rule": "2.5",
       "profile": "Standard",
       "mode": "full",
@@ -26,7 +26,7 @@
     },
     {
       "id": "square",
-      "input": "../examples/mathematical/square.mgs",
+      "input": "../examples/mathematical/square.magraspec",
       "rule": "8.2",
       "profile": "Standard",
       "mode": "full",
@@ -34,7 +34,7 @@
     },
     {
       "id": "build",
-      "input": "../examples/advanced/build.mgs",
+      "input": "../examples/advanced/build.magraspec",
       "rule": "8.3",
       "profile": "Standard",
       "mode": "full",
@@ -42,7 +42,7 @@
     },
     {
       "id": "empty",
-      "input": "valid/empty.mgs",
+      "input": "valid/empty.magraspec",
       "rule": "1.3",
       "profile": "Standard",
       "mode": "full",
@@ -50,7 +50,7 @@
     },
     {
       "id": "empty-checks",
-      "input": "valid/empty-checks.mgs",
+      "input": "valid/empty-checks.magraspec",
       "rule": "8.1",
       "profile": "Standard",
       "mode": "full",
@@ -58,7 +58,7 @@
     },
     {
       "id": "loop",
-      "input": "valid/loop.mgs",
+      "input": "valid/loop.magraspec",
       "rule": "2.2",
       "profile": "Standard",
       "mode": "full",
@@ -66,7 +66,7 @@
     },
     {
       "id": "arc-loop",
-      "input": "valid/arc-loop.mgs",
+      "input": "valid/arc-loop.magraspec",
       "rule": "8.1",
       "profile": "Standard",
       "mode": "full",
@@ -74,7 +74,7 @@
     },
     {
       "id": "opposite",
-      "input": "valid/opposite.mgs",
+      "input": "valid/opposite.magraspec",
       "rule": "8.1",
       "profile": "Standard",
       "mode": "full",
@@ -82,7 +82,7 @@
     },
     {
       "id": "parallel",
-      "input": "valid/parallel.mgs",
+      "input": "valid/parallel.magraspec",
       "rule": "2.1",
       "profile": "Standard",
       "mode": "full",
@@ -90,7 +90,7 @@
     },
     {
       "id": "shorthand",
-      "input": "valid/shorthand.mgs",
+      "input": "valid/shorthand.magraspec",
       "rule": "7.3",
       "profile": "Standard",
       "mode": "full",
@@ -98,7 +98,7 @@
     },
     {
       "id": "expanded",
-      "input": "valid/expanded.mgs",
+      "input": "valid/expanded.magraspec",
       "rule": "7.3",
       "profile": "Standard",
       "mode": "full",
@@ -106,7 +106,7 @@
     },
     {
       "id": "unused-relation",
-      "input": "valid/unused-relation.mgs",
+      "input": "valid/unused-relation.magraspec",
       "rule": "2.3",
       "profile": "Standard",
       "mode": "full",
@@ -114,7 +114,7 @@
     },
     {
       "id": "null-zero",
-      "input": "valid/null-zero.mgs",
+      "input": "valid/null-zero.magraspec",
       "rule": "3.1",
       "profile": "Standard",
       "mode": "full",
@@ -122,7 +122,7 @@
     },
     {
       "id": "partial-position",
-      "input": "valid/partial-position.mgs",
+      "input": "valid/partial-position.magraspec",
       "rule": "8.2",
       "profile": "Standard",
       "mode": "full",
@@ -130,7 +130,7 @@
     },
     {
       "id": "false-claim",
-      "input": "valid/false-claim.mgs",
+      "input": "valid/false-claim.magraspec",
       "rule": "4.1",
       "profile": "Standard",
       "mode": "full",
@@ -138,7 +138,7 @@
     },
     {
       "id": "failed-requirement",
-      "input": "valid/failed-requirement.mgs",
+      "input": "valid/failed-requirement.magraspec",
       "rule": "4.1",
       "profile": "Standard",
       "mode": "full",
@@ -146,7 +146,7 @@
     },
     {
       "id": "backward",
-      "input": "valid/backward.mgs",
+      "input": "valid/backward.magraspec",
       "rule": "8.3",
       "profile": "Standard",
       "mode": "full",
@@ -154,7 +154,7 @@
     },
     {
       "id": "repeat",
-      "input": "valid/repeat.mgs",
+      "input": "valid/repeat.magraspec",
       "rule": "8.3",
       "profile": "Standard",
       "mode": "full",
@@ -162,7 +162,7 @@
     },
     {
       "id": "omit",
-      "input": "valid/omit.mgs",
+      "input": "valid/omit.magraspec",
       "rule": "8.3",
       "profile": "Standard",
       "mode": "full",
@@ -170,7 +170,7 @@
     },
     {
       "id": "standalone",
-      "input": "valid/standalone.mgs",
+      "input": "valid/standalone.magraspec",
       "rule": "8.3",
       "profile": "Standard",
       "mode": "full",
@@ -178,7 +178,7 @@
     },
     {
       "id": "structural",
-      "input": "../examples/advanced/build.mgs",
+      "input": "../examples/advanced/build.magraspec",
       "rule": "9.2",
       "profile": "Standard",
       "mode": "structural",
@@ -186,7 +186,7 @@
     },
     {
       "id": "core",
-      "input": "../examples/mathematical/square.mgs",
+      "input": "../examples/mathematical/square.magraspec",
       "rule": "6",
       "profile": "Core",
       "mode": "full",
@@ -194,7 +194,7 @@
     },
     {
       "id": "optional",
-      "input": "valid/optional.mgs",
+      "input": "valid/optional.magraspec",
       "rule": "5.2",
       "profile": "Standard",
       "mode": "full",
@@ -202,7 +202,7 @@
     },
     {
       "id": "required",
-      "input": "valid/required.mgs",
+      "input": "valid/required.magraspec",
       "rule": "5.2",
       "profile": "Standard",
       "mode": "full",
@@ -210,7 +210,7 @@
     },
     {
       "id": "future-module",
-      "input": "valid/future-module.mgs",
+      "input": "valid/future-module.magraspec",
       "rule": "6",
       "profile": "Standard",
       "mode": "full",
@@ -218,7 +218,7 @@
     },
     {
       "id": "future-wire",
-      "input": "valid/future-wire.mgs",
+      "input": "valid/future-wire.magraspec",
       "rule": "6",
       "profile": "Standard",
       "mode": "full",
@@ -226,7 +226,7 @@
     },
     {
       "id": "syntax",
-      "input": "invalid/syntax.mgs",
+      "input": "invalid/syntax.magraspec",
       "rule": "7.1",
       "profile": "Standard",
       "mode": "full",
@@ -234,7 +234,7 @@
     },
     {
       "id": "duplicate-key",
-      "input": "invalid/duplicate-key.mgs",
+      "input": "invalid/duplicate-key.magraspec",
       "rule": "7.1",
       "profile": "Standard",
       "mode": "full",
@@ -242,7 +242,7 @@
     },
     {
       "id": "surrogate",
-      "input": "invalid/surrogate.mgs",
+      "input": "invalid/surrogate.magraspec",
       "rule": "7.1",
       "profile": "Standard",
       "mode": "full",
@@ -250,7 +250,7 @@
     },
     {
       "id": "version-type",
-      "input": "invalid/version-type.mgs",
+      "input": "invalid/version-type.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -258,7 +258,7 @@
     },
     {
       "id": "missing-edges",
-      "input": "invalid/missing-edges.mgs",
+      "input": "invalid/missing-edges.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -266,7 +266,7 @@
     },
     {
       "id": "extra",
-      "input": "invalid/extra.mgs",
+      "input": "invalid/extra.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -274,7 +274,7 @@
     },
     {
       "id": "hyperedge",
-      "input": "invalid/hyperedge.mgs",
+      "input": "invalid/hyperedge.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -282,7 +282,7 @@
     },
     {
       "id": "empty-id",
-      "input": "invalid/empty-id.mgs",
+      "input": "invalid/empty-id.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -290,7 +290,7 @@
     },
     {
       "id": "nested-attrs",
-      "input": "invalid/nested-attrs.mgs",
+      "input": "invalid/nested-attrs.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -298,7 +298,7 @@
     },
     {
       "id": "weight",
-      "input": "invalid/weight.mgs",
+      "input": "invalid/weight.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -306,7 +306,7 @@
     },
     {
       "id": "number",
-      "input": "invalid/number.mgs",
+      "input": "invalid/number.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -314,7 +314,7 @@
     },
     {
       "id": "repeat-membership",
-      "input": "invalid/repeat-membership.mgs",
+      "input": "invalid/repeat-membership.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -322,7 +322,7 @@
     },
     {
       "id": "empty-membership",
-      "input": "invalid/empty-membership.mgs",
+      "input": "invalid/empty-membership.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -330,7 +330,7 @@
     },
     {
       "id": "namespace",
-      "input": "invalid/namespace.mgs",
+      "input": "invalid/namespace.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -338,7 +338,7 @@
     },
     {
       "id": "module-version",
-      "input": "invalid/module-version.mgs",
+      "input": "invalid/module-version.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -346,7 +346,7 @@
     },
     {
       "id": "degree",
-      "input": "invalid/degree.mgs",
+      "input": "invalid/degree.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -354,7 +354,7 @@
     },
     {
       "id": "missing-degree",
-      "input": "invalid/missing-degree.mgs",
+      "input": "invalid/missing-degree.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -362,7 +362,7 @@
     },
     {
       "id": "extra-degree",
-      "input": "invalid/extra-degree.mgs",
+      "input": "invalid/extra-degree.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -370,7 +370,7 @@
     },
     {
       "id": "coordinates",
-      "input": "invalid/coordinates.mgs",
+      "input": "invalid/coordinates.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -378,7 +378,7 @@
     },
     {
       "id": "order-shape",
-      "input": "invalid/order-shape.mgs",
+      "input": "invalid/order-shape.magraspec",
       "rule": "7",
       "profile": "Standard",
       "mode": "full",
@@ -386,7 +386,7 @@
     },
     {
       "id": "duplicate-vertex",
-      "input": "invalid/duplicate-vertex.mgs",
+      "input": "invalid/duplicate-vertex.magraspec",
       "rule": "2.1",
       "profile": "Standard",
       "mode": "full",
@@ -394,7 +394,7 @@
     },
     {
       "id": "duplicate-edge",
-      "input": "invalid/duplicate-edge.mgs",
+      "input": "invalid/duplicate-edge.magraspec",
       "rule": "2.1",
       "profile": "Standard",
       "mode": "full",
@@ -402,7 +402,7 @@
     },
     {
       "id": "duplicate-relation",
-      "input": "invalid/duplicate-relation.mgs",
+      "input": "invalid/duplicate-relation.magraspec",
       "rule": "2.1",
       "profile": "Standard",
       "mode": "full",
@@ -410,7 +410,7 @@
     },
     {
       "id": "endpoint",
-      "input": "invalid/endpoint.mgs",
+      "input": "invalid/endpoint.magraspec",
       "rule": "2.1",
       "profile": "Standard",
       "mode": "full",
@@ -418,7 +418,7 @@
     },
     {
       "id": "object-endpoint",
-      "input": "invalid/object-endpoint.mgs",
+      "input": "invalid/object-endpoint.magraspec",
       "rule": "2.1",
       "profile": "Standard",
       "mode": "full",
@@ -426,7 +426,7 @@
     },
     {
       "id": "membership",
-      "input": "invalid/membership.mgs",
+      "input": "invalid/membership.magraspec",
       "rule": "2.3",
       "profile": "Standard",
       "mode": "full",
@@ -434,7 +434,7 @@
     },
     {
       "id": "scope",
-      "input": "invalid/scope.mgs",
+      "input": "invalid/scope.magraspec",
       "rule": "2.3",
       "profile": "Standard",
       "mode": "full",
@@ -442,7 +442,7 @@
     },
     {
       "id": "position",
-      "input": "invalid/position.mgs",
+      "input": "invalid/position.magraspec",
       "rule": "8.2",
       "profile": "Standard",
       "mode": "full",
@@ -450,7 +450,7 @@
     },
     {
       "id": "order-vertex",
-      "input": "invalid/order-vertex.mgs",
+      "input": "invalid/order-vertex.magraspec",
       "rule": "8.3",
       "profile": "Standard",
       "mode": "full",
@@ -458,7 +458,7 @@
     },
     {
       "id": "directed-regular",
-      "input": "invalid/directed-regular.mgs",
+      "input": "invalid/directed-regular.magraspec",
       "rule": "8.1",
       "profile": "Standard",
       "mode": "full",
@@ -466,7 +466,7 @@
     },
     {
       "id": "undirected-acyclic",
-      "input": "invalid/undirected-acyclic.mgs",
+      "input": "invalid/undirected-acyclic.magraspec",
       "rule": "8.1",
       "profile": "Standard",
       "mode": "full",
@@ -474,7 +474,7 @@
     },
     {
       "id": "undirected-order",
-      "input": "invalid/undirected-order.mgs",
+      "input": "invalid/undirected-order.magraspec",
       "rule": "8.3",
       "profile": "Standard",
       "mode": "full",
@@ -482,7 +482,7 @@
     },
     {
       "id": "bounded",
-      "input": "valid/bounded.mgs",
+      "input": "valid/bounded.magraspec",
       "rule": "3.1",
       "profile": "Standard",
       "mode": "full",
@@ -490,7 +490,7 @@
     },
     {
       "id": "distinct-decimals",
-      "input": "valid/distinct-decimals.mgs",
+      "input": "valid/distinct-decimals.magraspec",
       "rule": "3.1",
       "profile": "Standard",
       "mode": "full",
@@ -498,7 +498,7 @@
     },
     {
       "id": "unicode-ids",
-      "input": "valid/unicode-ids.mgs",
+      "input": "valid/unicode-ids.magraspec",
       "rule": "1.1",
       "profile": "Standard",
       "mode": "full",
@@ -506,7 +506,7 @@
     },
     {
       "id": "unsupported-and-violated",
-      "input": "valid/unsupported-and-violated.mgs",
+      "input": "valid/unsupported-and-violated.magraspec",
       "rule": "9.2",
       "profile": "Standard",
       "mode": "full",
@@ -514,7 +514,7 @@
     },
     {
       "id": "priority",
-      "input": "invalid/priority.mgs",
+      "input": "invalid/priority.magraspec",
       "rule": "9.1",
       "profile": "Standard",
       "mode": "full",
@@ -522,7 +522,7 @@
     },
     {
       "id": "bad-envelope",
-      "input": "invalid/bad-envelope.mgs",
+      "input": "invalid/bad-envelope.magraspec",
       "rule": "7.4",
       "profile": "Standard",
       "mode": "full",
@@ -530,7 +530,7 @@
     },
     {
       "id": "core-shape",
-      "input": "invalid/core-shape.mgs",
+      "input": "invalid/core-shape.magraspec",
       "rule": "7.4",
       "profile": "Core",
       "mode": "full",
@@ -538,7 +538,7 @@
     },
     {
       "id": "shape-precedence",
-      "input": "invalid/shape-precedence.mgs",
+      "input": "invalid/shape-precedence.magraspec",
       "rule": "9.1",
       "profile": "Standard",
       "mode": "full",
@@ -546,7 +546,7 @@
     },
     {
       "id": "order-scope",
-      "input": "invalid/order-scope.mgs",
+      "input": "invalid/order-scope.magraspec",
       "rule": "8.3",
       "profile": "Standard",
       "mode": "full",
@@ -554,8 +554,40 @@
     },
     {
       "id": "structural-first",
-      "input": "invalid/structural-first.mgs",
+      "input": "invalid/structural-first.magraspec",
       "rule": "9.1",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "pass"
+    },
+    {
+      "id": "legacy-root",
+      "input": "invalid/legacy-root.magraspec",
+      "rule": "6",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "mixed-root",
+      "input": "invalid/mixed-root.magraspec",
+      "rule": "6",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "legacy-module",
+      "input": "invalid/legacy-module.magraspec",
+      "rule": "6",
+      "profile": "Standard",
+      "mode": "full",
+      "shape": "fail"
+    },
+    {
+      "id": "literal-names",
+      "input": "valid/literal-names.magraspec",
+      "rule": "6",
       "profile": "Standard",
       "mode": "full",
       "shape": "pass"

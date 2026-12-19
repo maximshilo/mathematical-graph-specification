@@ -1,6 +1,6 @@
 # 8.1 Constraints and claims
 
-The `mgs:constraints` 0.1 payload is an array of statement objects. Every object MUST contain `kind` (`claim` or `require`) and `predicate` (one of the exact names below). Optional `relation` selects a single relation by Id. Omission selects the whole graph. The only further field is `degree`, required exactly for `regular`. All statements assert positive propositions.
+The `magraspec:constraints` 0.1 payload is an array of statement objects. Every object MUST contain `kind` (`claim` or `require`) and `predicate` (one of the exact names below). Optional `relation` selects a single relation by Id. Omission selects the whole graph. The only further field is `degree`, required exactly for `regular`. All statements assert positive propositions.
 
 | Predicate | Applicable input | True precisely when |
 | --- | --- | --- |

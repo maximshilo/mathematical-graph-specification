@@ -1,4 +1,4 @@
-Mathematical Graph Specification (MGS) — licensing by component
+Mathematical Graph Specification (MaGraSpec) — licensing by component
 
 The following terms apply to original contributions to this repository.
 Apply the first matching rule. These are separate scopes, not a choice
@@ -15,7 +15,7 @@ among licenses for the same material.
    executable code snippets or schema extracts in documentation.
    See LICENSES/Apache-2.0.txt.
 
-3. Graph documents in examples/ and illustrative MGS graph documents or
+3. Graph documents in examples/ and illustrative MaGraSpec graph documents or
    graph fragments embedded in prose outside rule 2 are dedicated under
    CC0 1.0 Universal (CC0-1.0). See LICENSES/CC0-1.0.txt.
 
@@ -28,7 +28,7 @@ Excerpts retain the terms of their source. Keep applicable notices and
 respect each component's terms when combining material.
 
 Suggested credit for prose
-Mathematical Graph Specification (MGS), MGS contributors
+Mathematical Graph Specification (MaGraSpec), MaGraSpec contributors
 https://github.com/maximshilo/mathematical-graph-specification
 https://creativecommons.org/licenses/by/4.0/
 Identify the version used and indicate any changes. Retain any supplied

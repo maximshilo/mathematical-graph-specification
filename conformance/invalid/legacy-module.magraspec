@@ -1,0 +1,17 @@
+{
+  "magraspec": "0.1",
+  "vertices": [],
+  "edges": [],
+  "modules": {
+    "mgs:constraints": {
+      "version": "0.1",
+      "required": false,
+      "data": [
+        {
+          "kind": "require",
+          "predicate": "connected"
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # 8.2 Coordinates
 
-The `mgs:geometry` 0.1 payload is an object with exactly two required fields.
+The `magraspec:geometry` 0.1 payload is an object with exactly two required fields.
 
 - `dimension` is the integer 2 or 3.
 - `positions` is a map from vertex Id to an array of exactly that many numeric coordinates, in x, y and optionally z order.

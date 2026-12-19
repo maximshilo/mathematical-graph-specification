@@ -1,6 +1,6 @@
 # 8.3 Topological order certificates
 
-The `mgs:order` 0.1 payload is an array of objects with required `order` (an array of vertex Id references) and optional `relation` (a relation Id). No other fields are permitted. An omitted relation selects the whole graph. Every referenced name MUST resolve. No undirected edge may occur in the selected projection.
+The `magraspec:order` 0.1 payload is an array of objects with required `order` (an array of vertex Id references) and optional `relation` (a relation Id). No other fields are permitted. An omitted relation selects the whole graph. Every referenced name MUST resolve. No undirected edge may occur in the selected projection.
 
 Each record is an independent witness for `acyclic` on that scope. It works without the constraints module. Verification proceeds as follows.
 

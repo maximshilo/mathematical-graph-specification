@@ -1,0 +1,20 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["A", "B", "C"],
+  "edges": [
+    ["A", "B"],
+    ["B", "C"]
+  ],
+  "directed": true,
+  "modules": {
+    "magraspec:order": {
+      "version": "0.1",
+      "required": true,
+      "data": [
+        {
+          "order": ["A", "B", "C"]
+        }
+      ]
+    }
+  }
+}

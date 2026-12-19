@@ -1,0 +1,13 @@
+{
+  "magraspec": "0.1",
+  "vertices": ["A", "B"],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "attrs": {
+        "weight": null
+      }
+    }
+  ]
+}

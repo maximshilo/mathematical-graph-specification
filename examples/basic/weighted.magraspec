@@ -1,0 +1,40 @@
+{
+  "magraspec": "0.1",
+  "vertices": [
+    "A",
+    {
+      "id": "B",
+      "attrs": {
+        "label": "Relay"
+      }
+    },
+    "C"
+  ],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "attrs": {
+        "weight": 4
+      }
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "attrs": {
+        "weight": 7
+      }
+    },
+    {
+      "from": "A",
+      "to": "C",
+      "attrs": {
+        "weight": 12
+      }
+    }
+  ],
+  "directed": true,
+  "metadata": {
+    "source": "Teaching example"
+  }
+}
